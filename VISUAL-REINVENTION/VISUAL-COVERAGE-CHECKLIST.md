@@ -20,14 +20,14 @@ Source root is app/src/main/java/com/twohearts/app/ui. Status **A** means invent
 | 05 | Notifications | screens/notifications | Read/unread, empty, clear, open target, settings | Grouped delivery log with accessible status | I/T · inspected samples in Phase-05/evidence |
 | 05 | Mood | screens/mood | Quick check-in, choices, edit, private note, history, remove | Emotion chooser and dated journal | I/T · inspected samples in Phase-05/evidence |
 | 05 | Period | screens/period | Home, calendar estimated/logged, history, new/edit, settings, invalid range | Calendar first with native accessible day cells | I/T · inspected samples in Phase-05/evidence |
-| 06 | Search | screens/search | Idle, loading, empty query, no hit, results, failure, clear | Search field plus grouped results | A · open |
-| 06 | Preferences | screens/settings | Index, profile/partner photo, birthday, relationship date, appearance, permissions, busy/error | Personal details and live appearance specimen | A · open |
-| 06 | Data transfer | screens/settings | Storage, counts, remove temp, erase, import preview, invalid/partial file, export cancelled/saved | Explicit file summary and distinct danger region | A · open |
-| 06 | About | screens/about | Version, local privacy and credits | Colophon with official mark | A · open |
-| 06 | Security | screens/security | Locked, rejected PIN, enable/change/disable, cancel, reopening | Single-focus private access prompt | A · open |
-| 06 | Vault | screens/vault | List, add, note/photo/video/document, preview, export warning, deletion, missing file | Private archive with explicit reveal/save controls | A · open |
+| 06 | Search | screens/search | Idle, loading, empty query, no hit, results, failure, clear | Search field plus grouped results | I/T · inspected samples in Phase-06/evidence |
+| 06 | Preferences | screens/settings | Index, profile/partner photo, birthday, relationship date, appearance, permissions, busy/error | Personal details and live appearance specimen | I/T · inspected samples in Phase-06/evidence |
+| 06 | Data transfer | screens/settings | Storage, counts, remove temp, erase, import preview, invalid/partial file, export cancelled/saved | Explicit file summary and distinct danger region | I/T · inspected samples in Phase-06/evidence |
+| 06 | About | screens/about | Version, local privacy and credits | Colophon with official mark | I/T · inspected samples in Phase-06/evidence |
+| 06 | Security | screens/security | Locked, rejected PIN, enable/change/disable, cancel, reopening | Single-focus private access prompt | I/T · inspected samples in Phase-06/evidence |
+| 06 | Vault | screens/vault | List, add, note/photo/video/document, preview, export warning, deletion, missing file | Private archive with explicit reveal/save controls | I/T · inspected samples in Phase-06/evidence |
 | 07 | Yuki | screens/yuki | Loading/retry, room, idle, play, sleep, feed, drink, pet, accessory, toy, refusal, background | Room fills stage, care controls at its foot and keepsake drawer | A · open |
-| 06 | Shared states | components | Date picker, crop, sheets, confirmation, toast, banner, fields, switch, tabs, video, loading, invalid record | Contextual action hierarchy, safe scrolling, clear recovery | A · open |
+| 06 | Shared states | components | Date picker, crop, sheets, confirmation, toast, banner, fields, switch, tabs, video, loading, invalid record | Contextual action hierarchy, safe scrolling, clear recovery | I/T · inspected samples in Phase-06/evidence |
 
 ## Route-level ledger
 
@@ -45,7 +45,7 @@ AppRouter and PeriodRoutes bind these destinations. The onboarding paths name fl
 | `/app/us` | UsScreen | I/T · Phase-03/REPORT.md |
 | `/app/more` | MoreScreen | I/T · Phase-03/REPORT.md |
 | `/app/notifications` | NotificationCenterScreen | I/T · Phase-05/REPORT.md |
-| `/app/search` | SearchScreen | A |
+| `/app/search` | SearchScreen | I/T · Phase-06/REPORT.md |
 | `/app/notes` | NotesHome NoteEditor NoteDetail | I/T · Phase-04/REPORT.md |
 | `/app/notes/add` | NotesHome NoteEditor NoteDetail | I/T · Phase-04/REPORT.md |
 | `/app/notes/:noteId/edit` | NotesHome NoteEditor NoteDetail | I/T · Phase-04/REPORT.md |
@@ -76,9 +76,9 @@ AppRouter and PeriodRoutes bind these destinations. The onboarding paths name fl
 | `/app/period/calendar` | PeriodHome LogPeriod PeriodCalendarScreen PeriodHistoryScreen PeriodSettingsScreen | I/T · Phase-05/REPORT.md |
 | `/app/period/history` | PeriodHome LogPeriod PeriodCalendarScreen PeriodHistoryScreen PeriodSettingsScreen | I/T · Phase-05/REPORT.md |
 | `/app/period/settings` | PeriodHome LogPeriod PeriodCalendarScreen PeriodHistoryScreen PeriodSettingsScreen | I/T · Phase-05/REPORT.md |
-| `/app/vault` | VaultHome AddVaultContent VaultContentViewer | A |
-| `/app/vault/add` | VaultHome AddVaultContent VaultContentViewer | A |
-| `/app/vault/content/:contentId` | VaultHome AddVaultContent VaultContentViewer | A |
+| `/app/vault` | VaultHome AddVaultContent VaultContentViewer | I/T · Phase-06/REPORT.md |
+| `/app/vault/add` | VaultHome AddVaultContent VaultContentViewer | I/T · Phase-06/REPORT.md |
+| `/app/vault/content/:contentId` | VaultHome AddVaultContent VaultContentViewer | I/T · Phase-06/REPORT.md |
 | `/app/yuki` | YukiScreen | A |
 | `/app/games` | NavigationActions → Yuki | A |
 | `/app/games/memory-match` | NavigationActions → Yuki | A |
@@ -91,18 +91,18 @@ AppRouter and PeriodRoutes bind these destinations. The onboarding paths name fl
 | `/app/games/casual-trivia` | NavigationActions → Yuki | A |
 | `/app/games/riddle-room` | NavigationActions → Yuki | A |
 | `/app/games/results` | NavigationActions → Yuki | A |
-| `/app/settings` | SettingsHomeScreen | A |
-| `/app/settings/profile` | ProfileSettingsScreen | A |
-| `/app/settings/relationship` | RelationshipSettingsScreen | A |
-| `/app/settings/appearance` | AppearanceSettingsScreen | A |
-| `/app/settings/notifications` | NotificationSettingsScreen | A |
-| `/app/settings/security` | SecuritySettingsScreen | A |
-| `/app/settings/storage` | StorageSettingsScreen | A |
-| `/app/settings/import` | ImportScreen | A |
-| `/app/about` | AboutScreen | A |
+| `/app/settings` | SettingsHomeScreen | I/T · Phase-06/REPORT.md |
+| `/app/settings/profile` | ProfileSettingsScreen | I/T · Phase-06/REPORT.md |
+| `/app/settings/relationship` | RelationshipSettingsScreen | I/T · Phase-06/REPORT.md |
+| `/app/settings/appearance` | AppearanceSettingsScreen | I/T · Phase-06/REPORT.md |
+| `/app/settings/notifications` | NotificationSettingsScreen | I/T · Phase-06/REPORT.md |
+| `/app/settings/security` | SecuritySettingsScreen | I/T · Phase-06/REPORT.md |
+| `/app/settings/storage` | StorageSettingsScreen | I/T · Phase-06/REPORT.md |
+| `/app/settings/import` | ImportScreen | I/T · Phase-06/REPORT.md |
+| `/app/about` | AboutScreen | I/T · Phase-06/REPORT.md |
 | `/app/us/important-dates` | ImportantDatesScreen | I/T · Phase-05/REPORT.md |
 | Onboarding capabilities step | CapabilitiesSetupScreen | Shared layout and functional tests · Phase-03/REPORT.md |
-| Returning-user PIN gate | AppLockGate | A |
+| Returning-user PIN gate | AppLockGate | I/T · Phase-06/REPORT.md |
 
 ## Shared components and overlay owners
 
@@ -114,31 +114,31 @@ Each entry lists the actual component functions to check in their callers. Inter
 | BrandLogo.kt | BrandLogo | I/T · Phase-02/REPORT.md |
 | Button.kt | ThButton, ThQuietButton | I/T · Phase-03/REPORT.md |
 | ChoiceChip.kt | ThChoiceChip | A |
-| ConfirmDialog.kt | ThConfirmDialog | A |
+| ConfirmDialog.kt | ThConfirmDialog | I/T · Phase-06/REPORT.md |
 | CouplePortrait.kt | CouplePortrait, PortraitColumn, PortraitRow, PortraitAvatar, PortraitName | I/T · Phase-02/REPORT.md |
-| DatePicker.kt | ThDatePicker, DatePickerSheet, PickerColumn, ThDateValue | A |
+| DatePicker.kt | ThDatePicker, DatePickerSheet, PickerColumn, ThDateValue | I/T · Phase-06/REPORT.md |
 | Divider.kt | ThDivider | A |
 | EmptyState.kt | ThEmptyState | I/T · Phase-04/REPORT.md |
 | Header.kt | ThHeader, HeaderSlot | I/T · Phase-03/REPORT.md |
 | IconButton.kt | ThIconButton | A |
 | Input.kt | ThInput | I/T · Phase-04/REPORT.md |
-| LoadingState.kt | ThLoadingState | A |
-| Modal.kt | ThModal | A |
-| NotificationPermissionControl.kt | rememberNotificationPermissionControl | A |
+| LoadingState.kt | ThLoadingState | I/T · Phase-06/REPORT.md |
+| Modal.kt | ThModal | I/T · Phase-06/REPORT.md |
+| NotificationPermissionControl.kt | rememberNotificationPermissionControl | I/T · Phase-06/REPORT.md |
 | ProfileAvatar.kt | ProfileAvatar | I/T · Phase-02/REPORT.md |
-| ProfilePhotoEditor.kt | profilePhotoBackAction, ProfilePhotoEditor, ProfilePhotoCropSheet, ProfilePhotoCropContent, CropSlider | A |
-| RecordEditorLayout.kt | RecordEditorLayout | A |
+| ProfilePhotoEditor.kt | profilePhotoBackAction, ProfilePhotoEditor, ProfilePhotoCropSheet, ProfilePhotoCropContent, CropSlider | I/T · Phase-06/REPORT.md |
+| RecordEditorLayout.kt | RecordEditorLayout | I/T · Phase-06/REPORT.md |
 | RecordReadingLayout.kt | RecordReadingLayout | I/T · Phase-04/REPORT.md |
-| RecurrencePicker.kt | RecurrencePicker | A |
+| RecurrencePicker.kt | RecurrencePicker | I/T · Phase-06/REPORT.md |
 | Screen.kt | ThScreen | A |
-| ScreenTopBar.kt | ThTopBarBackAction, ThTopBar | A |
+| ScreenTopBar.kt | ThTopBarBackAction, ThTopBar | I/T · Phase-06/REPORT.md |
 | SectionTabs.kt | ThSectionTabs | I/T · Phase-05/REPORT.md |
-| StatusBanner.kt | ThStatusBanner | A |
+| StatusBanner.kt | ThStatusBanner | I/T · Phase-06/REPORT.md |
 | SurfaceCard.kt | ThSurfaceCard, ThSectionHeader, ThEyebrow, ThCard, ThTintedBand | A |
 | Switch.kt | ThSwitch | A |
 | Toast.kt | ToastProvider, FeedbackBanner, useToast | A |
-| UtilityIndex.kt | UtilityGroup, UtilityItem, UtilityPage | A |
-| VideoPreviewDialog.kt | VideoPreviewDialog, VideoPreviewDialog | A |
+| UtilityIndex.kt | UtilityGroup, UtilityItem, UtilityPage | I/T · Phase-06/REPORT.md |
+| VideoPreviewDialog.kt | VideoPreviewDialog, VideoPreviewDialog | I/T · Phase-06/REPORT.md |
 
 ## Evidence and performance
 

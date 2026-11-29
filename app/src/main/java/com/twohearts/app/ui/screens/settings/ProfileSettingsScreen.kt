@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -18,7 +18,6 @@ import com.twohearts.app.ui.components.ProfilePhotoChangeSaver
 import com.twohearts.app.ui.components.ProfilePhotoEditor
 import com.twohearts.app.ui.components.RecordEditorLayout
 import com.twohearts.app.ui.components.ThDatePicker
-import com.twohearts.app.ui.components.ThEyebrow
 import com.twohearts.app.ui.components.ThInput
 import com.twohearts.app.ui.components.profilePhotoBackAction
 import com.twohearts.app.ui.theme.LocalTwoHeartsColors
@@ -65,12 +64,11 @@ internal fun SettingsPortrait(
 ) {
     val spacing = TwoHeartsTokens.Spacing
     val colors = LocalTwoHeartsColors.current
-    Surface(
-        modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = colors.surfaceWarm,
+    Column(
+        Modifier.fillMaxWidth().padding(vertical = spacing.space2),
+        verticalArrangement = Arrangement.spacedBy(spacing.space3),
     ) {
-        Column(Modifier.padding(spacing.space4), verticalArrangement = Arrangement.spacedBy(spacing.space3)) {
-            ThEyebrow(label, color = colors.roseDeep)
-            ProfilePhotoEditor(name, photoRef, label, change, onChange, enabled = enabled)
-        }
+        Text(label, style = MaterialTheme.typography.headlineSmall, color = colors.roseDeep)
+        ProfilePhotoEditor(name, photoRef, label, change, onChange, enabled = enabled)
     }
 }

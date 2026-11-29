@@ -5,10 +5,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -136,11 +134,9 @@ internal fun TransferContent(
         if (operation != null) {
             ThLoadingState(label = operation.label)
         } else if (batch == null) {
-            Surface(color = colors.surfaceBlush, shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(spacing.space4), verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
-                    Text("Notes and Reminders", style = MaterialTheme.typography.headlineMedium)
-                    Text("Move these records with a TwoHearts JSON file.", color = colors.textSecondary)
-                }
+            Column(verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
+                Text("Notes and Reminders", style = MaterialTheme.typography.displayMedium)
+                Text("Move these records with a TwoHearts JSON file.", color = colors.textSecondary)
             }
             UtilityGroup("Import") {
                 Column(Modifier.padding(top = spacing.space3), verticalArrangement = Arrangement.spacedBy(spacing.space2)) {

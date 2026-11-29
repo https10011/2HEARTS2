@@ -11,7 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import com.twohearts.app.ui.components.BrandLogo
+import com.twohearts.app.ui.components.BrandLogoVariant
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -52,12 +53,11 @@ internal fun AppearanceSettingsContent(
     val spacing = TwoHeartsTokens.Spacing
     val colors = LocalTwoHeartsColors.current
     UtilityPage("Appearance", onBack) {
-        Surface(color = colors.surfaceBlush, shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(spacing.space4), verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
-                ThEyebrow("Preview", color = colors.roseDeep)
-                Text("TwoHearts", style = MaterialTheme.typography.displayMedium)
-                Text("Your memories, notes, and dates", style = MaterialTheme.typography.bodyLarge, color = colors.textSecondary)
-            }
+        Column(verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
+            ThEyebrow("Preview", color = colors.roseDeep)
+            BrandLogo(variant = BrandLogoVariant.MARK, size = 38)
+            Text("TwoHearts", style = MaterialTheme.typography.displayMedium)
+            Text("Your memories, notes, and dates", style = MaterialTheme.typography.bodyLarge, color = colors.textSecondary)
         }
         UtilityGroup("Theme") {
             AppearanceChoices(theme, listOf("system" to "Follow Android", "light" to "Light", "dark" to "Dark"), onTheme)

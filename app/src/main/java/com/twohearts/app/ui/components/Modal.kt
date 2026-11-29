@@ -1,7 +1,8 @@
 package com.twohearts.app.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
@@ -42,7 +43,7 @@ fun ThModal(
     if (!open) return
 
     val palette = LocalTwoHeartsColors.current
-    val shape = RoundedCornerShape(topStart = TwoHeartsTokens.Radius.xl, topEnd = TwoHeartsTokens.Radius.xl)
+    val shape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)
     val density = LocalDensity.current
     val foreground = MaterialTheme.colorScheme.onSurface
     Dialog(
@@ -69,11 +70,11 @@ fun ThModal(
                         .fillMaxWidth()
                         .clip(shape)
                         .background(palette.surfaceElevated)
-                        .border(TwoHeartsTokens.Border.hairline, palette.borderSubtle, shape)
-                        .semantics { paneTitle = label }
-                        .padding(TwoHeartsTokens.Spacing.space4),
-                    content = content,
-                )
+                        .semantics { paneTitle = label },
+                ) {
+                    HorizontalDivider(color = palette.burgundy, thickness = 3.dp)
+                    Column(Modifier.padding(TwoHeartsTokens.Spacing.space4), content = content)
+                }
             }
         }
     }

@@ -1,14 +1,14 @@
 package com.twohearts.app.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -18,23 +18,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.twohearts.app.ui.theme.LocalTwoHeartsColors
 import com.twohearts.app.ui.theme.TwoHeartsTokens
 
-/**
- * ThStatusBanner — inline error/success/info/warning message.
- *
- * Phase 1: this previously rendered its "icon" as a literal "•" character
- * placeholder (the real icon slot was never wired), which is exactly the
- * kind of unfinished detail that makes a screen feel unpolished. It now
- * renders the real icon from the central set, and each variant carries a
- * tinted surface *plus* a matching border so it reads as a distinct
- * component rather than a coloured paragraph.
- *
- * Each variant pairs its colour with an icon so status is never conveyed
- * by colour alone (WCAG 1.4.1).
- */
+/** A semantic status message aligned to the content it describes. */
 @Composable
 fun ThStatusBanner(
     variant: StatusVariant,
@@ -61,13 +50,16 @@ fun ThStatusBanner(
         StatusVariant.WARNING -> thColors.warning
         StatusVariant.INFO -> thColors.info
     }
-    val shape = RoundedCornerShape(TwoHeartsTokens.Radius.md)
 
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(bgColor, shape)
-            .border(TwoHeartsTokens.Border.hairline, accentColor.copy(alpha = 0.35f), shape)
+            .background(bgColor)
+            .drawBehind {
+                val rule = 3.dp.toPx()
+                val x = if (layoutDirection == LayoutDirection.Ltr) rule / 2 else size.width - rule / 2
+                drawLine(accentColor, Offset(x, 0f), Offset(x, size.height), rule)
+            }
             .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
             .padding(
                 horizontal = TwoHeartsTokens.Spacing.space4,

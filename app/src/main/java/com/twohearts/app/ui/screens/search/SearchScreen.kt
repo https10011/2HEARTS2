@@ -203,16 +203,15 @@ private fun SearchResultRow(record: SearchResult, onClick: () -> Unit) {
             .padding(vertical = spacing.space3),
         horizontalArrangement = Arrangement.spacedBy(spacing.space3), verticalAlignment = Alignment.Top,
     ) {
-        Icon(icon, null, tint = colors.roseDeep)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing.space1)) {
             ThEyebrow(section, color = colors.roseDeep)
-            Text(record.title, style = MaterialTheme.typography.titleMedium)
+            Text(record.title, style = MaterialTheme.typography.headlineSmall)
             if (record.subtitle.isNotBlank()) Text(
                 record.subtitle, style = MaterialTheme.typography.bodyMedium,
                 color = colors.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
         }
-        Icon(ThIcons.ChevronRight, null, tint = colors.textSecondary)
+        Icon(icon, null, tint = colors.roseDeep)
     }
 }
 

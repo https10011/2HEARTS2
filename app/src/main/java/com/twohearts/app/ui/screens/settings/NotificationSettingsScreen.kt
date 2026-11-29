@@ -3,9 +3,7 @@ package com.twohearts.app.ui.screens.settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -48,22 +46,20 @@ internal fun NotificationSettingsContent(
     val colors = LocalTwoHeartsColors.current
     val allowed = permission == NotificationPermissionAction.ALLOWED
     UtilityPage("Notifications", onBack) {
-        Surface(shape = MaterialTheme.shapes.large, color = colors.surfaceWarm, modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(spacing.space4), verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
-                ThEyebrow("Device access", color = colors.roseDeep)
-                Text(
-                    if (allowed) "Android alerts allowed" else "Android alerts are off",
-                    style = MaterialTheme.typography.headlineSmall,
-                )
-                if (!allowed) Text(
-                    "Turn on Android alerts to receive scheduled reminders.",
-                    style = MaterialTheme.typography.bodyMedium, color = colors.textSecondary,
-                )
-                if (permission == NotificationPermissionAction.REQUEST) {
-                    ThButton(requestAndroid, text = "Allow Android alerts", icon = ThIcons.Bell)
-                }
-                ThButton(openAndroid, text = "Android notification settings", variant = ButtonVariant.GHOST, icon = ThIcons.Settings)
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
+            ThEyebrow("Device access", color = colors.roseDeep)
+            Text(
+                if (allowed) "Android alerts allowed" else "Android alerts are off",
+                style = MaterialTheme.typography.displaySmall,
+            )
+            if (!allowed) Text(
+                "Turn on Android alerts to receive scheduled reminders.",
+                style = MaterialTheme.typography.bodyMedium, color = colors.textSecondary,
+            )
+            if (permission == NotificationPermissionAction.REQUEST) {
+                ThButton(requestAndroid, text = "Allow Android alerts", icon = ThIcons.Bell)
             }
+            ThButton(openAndroid, text = "Android notification settings", variant = ButtonVariant.GHOST, icon = ThIcons.Settings)
         }
         UtilityGroup("TwoHearts preferences") {
             UtilityToggle(

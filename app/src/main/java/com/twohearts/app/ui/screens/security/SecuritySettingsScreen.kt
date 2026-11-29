@@ -9,7 +9,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -57,16 +56,14 @@ fun SecuritySettingsScreen(
     val colors = LocalTwoHeartsColors.current
     val spacing = TwoHeartsTokens.Spacing
     UtilityPage("Privacy and security", onBack, modifier) {
-        Surface(Modifier.fillMaxWidth(), color = colors.surfaceWarm, shape = MaterialTheme.shapes.large) {
-            Column(Modifier.padding(spacing.space4), verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
-                Icon(ThIcons.Lock, null, tint = colors.roseDeep)
-                ThEyebrow("App access", color = colors.roseDeep)
-                Text(
-                    if (isAppLockEnabled) "Your app lock is on" else "Your app lock is off",
-                    style = MaterialTheme.typography.headlineSmall,
-                )
-                Text("Use your PIN when reopening TwoHearts.", color = colors.textSecondary)
-            }
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
+            Icon(ThIcons.Lock, null, tint = colors.roseDeep)
+            ThEyebrow("App access", color = colors.roseDeep)
+            Text(
+                if (isAppLockEnabled) "Your app lock is on" else "Your app lock is off",
+                style = MaterialTheme.typography.displaySmall,
+            )
+            Text("Use your PIN when reopening TwoHearts.", color = colors.textSecondary)
         }
         UtilityGroup("PIN controls") {
             UtilityToggle("App lock", "Require a PIN to open TwoHearts.", isAppLockEnabled) {

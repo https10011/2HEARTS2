@@ -32,8 +32,8 @@ import com.twohearts.app.ui.theme.TwoHeartsTokens
 internal fun UtilityGroup(title: String, items: @Composable ColumnScope.() -> Unit) {
     val spacing = TwoHeartsTokens.Spacing
     Column {
-        ThEyebrow(
-            title, color = LocalTwoHeartsColors.current.roseDeep,
+        Text(
+            title, style = MaterialTheme.typography.headlineSmall, color = LocalTwoHeartsColors.current.burgundy,
             modifier = Modifier.padding(bottom = spacing.space2).semantics { heading() },
         )
         ThDivider()
@@ -55,9 +55,9 @@ internal fun UtilityItem(
             .clickable(role = Role.Button, onClick = onClick).padding(vertical = spacing.space3),
         horizontalArrangement = Arrangement.spacedBy(spacing.space3), verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, null, tint = colors.roseDeep, modifier = Modifier.size(22.dp))
+        Icon(icon, null, tint = colors.textSecondary, modifier = Modifier.size(20.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing.space1)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(title, style = MaterialTheme.typography.bodyLarge)
             details?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = colors.textSecondary) }
         }
         Icon(ThIcons.ChevronRight, null, tint = colors.textSecondary, modifier = Modifier.size(20.dp))

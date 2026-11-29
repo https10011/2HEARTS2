@@ -22,3 +22,7 @@ The visual direction uses portraits and printed rules to frame setup and relatio
 ## Phase 04 collection illustrations
 
 The camera, letters, chronology and folded map are original illustrations for TwoHearts drawn as Android vector paths. They are bundled as `app/src/main/res/drawable/print_camera.xml`, `print_letters.xml`, `print_timeline.xml` and `print_places.xml`. They depict collection types in empty states and are marked decorative. No external artwork or runtime dependency was used.
+
+## Phase 06 Vault illustration
+
+`app/src/main/res/drawable/print_vault.xml` is an original TwoHearts vector of a sealed folio. It sits in the empty Vault view as decorative art. The image contains no account information or record previews.

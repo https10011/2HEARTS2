@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -18,7 +17,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import com.twohearts.app.R
 import com.twohearts.app.data.entity.VaultItem
+import com.twohearts.app.ui.components.CollectionPrint
 import com.twohearts.app.services.datetime.DateTimeHelper
 import com.twohearts.app.ui.components.ThButton
 import com.twohearts.app.ui.components.ThDivider
@@ -61,7 +62,7 @@ fun VaultHome(
             if (items.isEmpty()) item {
                 ThEmptyState(
                     title = "Your vault is empty", description = "Keep a note, photo, video, or file on this device.",
-                    visual = { Icon(ThIcons.Lock, null, tint = colors.roseDeep) },
+                    visual = { CollectionPrint(R.drawable.print_vault) },
                 )
             }
             for ((type, saved) in groups) {

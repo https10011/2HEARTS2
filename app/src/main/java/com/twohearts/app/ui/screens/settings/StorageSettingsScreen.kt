@@ -1,5 +1,9 @@
 package com.twohearts.app.ui.screens.settings
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Box
 import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -8,7 +12,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -101,12 +104,16 @@ internal fun StorageSettingsContent(
 
     UtilityPage("Storage", onBack) {
         if (report != null) {
-            Surface(shape = MaterialTheme.shapes.large, color = colors.surfaceWarm, modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(spacing.space4), verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
-                    ThEyebrow("Used on this device", color = colors.roseDeep)
-                    Text(Formatter.formatFileSize(context, report.totalAppSize), style = MaterialTheme.typography.displayMedium)
-                    Text("Media · ${Formatter.formatFileSize(context, report.mediaBytes)}", color = colors.textSecondary)
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
+                ThEyebrow("Used on this device", color = colors.roseDeep)
+                Text(Formatter.formatFileSize(context, report.totalAppSize), style = MaterialTheme.typography.displayLarge)
+                val mediaShare = if (report.totalAppSize > 0) {
+                    (report.mediaBytes.toDouble() / report.totalAppSize).toFloat().coerceIn(0f, 1f)
+                } else 0f
+                Box(Modifier.fillMaxWidth().height(6.dp).background(colors.borderSubtle)) {
+                    Box(Modifier.fillMaxWidth(mediaShare).height(6.dp).background(colors.burgundy))
                 }
+                Text("Media · ${Formatter.formatFileSize(context, report.mediaBytes)}", color = colors.textSecondary)
             }
             UtilityGroup("Saved records") {
                 ThButton(

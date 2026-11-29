@@ -2,10 +2,8 @@ package com.twohearts.app.ui.screens.about
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -28,15 +26,13 @@ fun AboutScreen(onBack: () -> Unit) {
     val colors = LocalTwoHeartsColors.current
 
     UtilityPage("About TwoHearts", onBack) {
-        Surface(color = colors.surfaceBlush, shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(spacing.space5), verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
-                BrandLogo(variant = BrandLogoVariant.MARK, size = 76)
-                Text("TwoHearts", style = MaterialTheme.typography.displayMedium)
-                Text(
-                    "A private place for your relationship’s everyday moments and milestones.",
-                    style = MaterialTheme.typography.bodyLarge, color = colors.textSecondary,
-                )
-            }
+        Column(verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
+            BrandLogo(variant = BrandLogoVariant.MARK, size = 54)
+            Text("TwoHearts", style = MaterialTheme.typography.displayLarge)
+            Text(
+                "A private place for your relationship’s everyday moments and milestones.",
+                style = MaterialTheme.typography.bodyLarge, color = colors.textSecondary,
+            )
         }
         UtilityGroup("App information") {
             Column(Modifier.padding(vertical = spacing.space3), verticalArrangement = Arrangement.spacedBy(spacing.space1)) {
