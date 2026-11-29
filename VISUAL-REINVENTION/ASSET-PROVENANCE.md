@@ -14,3 +14,7 @@ Record each new visual source, attribution, redistribution terms, transformation
 twohearts_mark.xml is a monochrome vector derivative of the owner's official mark. Thresholding the canonical brand_logo_mark.png alpha mask at 128 produced the 429 × 334 optical frame. Potrace 1.16 (Peter Selinger, development tool on Debian, unbundled) traced the three filled contours with unit 1 and tolerance 0.55. The native path group preserves the source orientation. TransformationBrandingTest compares the compiled vector against that mask, including the holes between strokes. The existing full lockup remains available. twohearts_launch_mark.xml places the vector inside Android's splash plate.
 
 The welcome cover's spine, foil lines and two corner stitches are original Compose geometry in WelcomeScreen.kt. The obsolete welcome image source remains byte-identical in Archive/Legacy-React-Vite-Capacitor/src/assets/images/onboarding-welcome-photo.svg, SHA-256 3b742d3f429f97fa919ae4e564b02e2a7394a974617b47a2e20ff85d4e5d5b6f. Its duplicate production SVG, generated PNG and generator target were removed.
+
+## Phase 03 floral archive
+
+The visual direction uses portraits and printed rules to frame setup and relationship pages. The 20 SVGs removed from app/src/main/assets/decorations match the corresponding sources under Archive/Legacy-React-Vite-Capacitor/src/assets/decorations byte for byte. Three derived PNGs and their development generator were removed from active use.

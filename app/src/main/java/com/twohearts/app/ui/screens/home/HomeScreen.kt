@@ -30,7 +30,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -56,8 +55,6 @@ import com.twohearts.app.data.repository.NoteRepository
 import com.twohearts.app.data.repository.ReminderRepository
 import com.twohearts.app.services.datetime.DateTimeHelper
 import com.twohearts.app.services.relationship.RelationshipService
-import com.twohearts.app.ui.components.BrandLogo
-import com.twohearts.app.ui.components.BrandLogoVariant
 import com.twohearts.app.ui.components.CardTone
 import com.twohearts.app.ui.components.CouplePortrait
 import com.twohearts.app.ui.components.ThEyebrow
@@ -66,14 +63,10 @@ import com.twohearts.app.ui.components.ThIconButton
 import com.twohearts.app.ui.components.ThQuietButton
 import com.twohearts.app.ui.components.ThSectionHeader
 import com.twohearts.app.ui.components.ThSurfaceCard
-import com.twohearts.app.ui.decorations.DecorationPosition
-import com.twohearts.app.ui.decorations.OnboardingArt
-import com.twohearts.app.ui.decorations.ThDecoration
 import com.twohearts.app.ui.navigation.RoutePath
 import com.twohearts.app.ui.navigation.ShellSearchAction
 import com.twohearts.app.ui.screens.yuki.YukiPortrait
 import com.twohearts.app.ui.theme.LocalTwoHeartsColors
-import com.twohearts.app.ui.theme.ThTextStyles
 import com.twohearts.app.ui.theme.TwoHeartsTokens
 
 /** Home observes the local records that drive the shared portrait and daily highlights. */

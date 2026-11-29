@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,7 +20,6 @@ import com.twohearts.app.ui.components.ThIcons
 import com.twohearts.app.ui.components.UtilityGroup
 import com.twohearts.app.ui.components.UtilityItem
 import com.twohearts.app.ui.navigation.RoutePath
-import com.twohearts.app.ui.theme.LocalTwoHeartsColors
 import com.twohearts.app.ui.theme.TwoHeartsTokens
 
 @Composable
@@ -35,12 +33,10 @@ fun MoreScreen(onNavigate: (String) -> Unit) {
             Modifier.widthIn(max = 620.dp).fillMaxWidth().padding(horizontal = spacing.screenGutter, vertical = spacing.space5),
             verticalArrangement = Arrangement.spacedBy(spacing.space5),
         ) {
-            Text("More", style = MaterialTheme.typography.displayMedium, modifier = Modifier.semantics { heading() })
-            Surface(shape = MaterialTheme.shapes.large, color = LocalTwoHeartsColors.current.surfaceBlush) {
-                Column(Modifier.fillMaxWidth().padding(horizontal = spacing.space4)) {
-                    UtilityItem("Search", ThIcons.Search, "Find a saved record") { onNavigate(RoutePath.APP_SEARCH) }
-                    UtilityItem("Notifications", ThIcons.Bell, "Delivered alerts") { onNavigate(RoutePath.APP_NOTIFICATIONS) }
-                }
+            Text("More", style = MaterialTheme.typography.displayLarge, modifier = Modifier.semantics { heading() })
+            Column {
+                UtilityItem("Search", ThIcons.Search, "Find a saved record") { onNavigate(RoutePath.APP_SEARCH) }
+                UtilityItem("Notifications", ThIcons.Bell, "Delivered alerts") { onNavigate(RoutePath.APP_NOTIFICATIONS) }
             }
             UtilityGroup("Settings") {
                 UtilityItem("App settings", ThIcons.Settings, "Appearance, notifications, and security") { onNavigate(RoutePath.APP_SETTINGS) }

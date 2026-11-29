@@ -11,7 +11,7 @@ object TwoHeartsTokens {
 
     object Color {
         // Brand palette — primitives
-        val burgundy = ComposeColor(0xFF74213B)
+        val burgundy = ComposeColor(0xFF721C38)
         val burgundyLight = ComposeColor(0xFF913D55)
         val burgundyDark = ComposeColor(0xFF4D172B)
 
@@ -28,13 +28,13 @@ object TwoHeartsTokens {
         val burgundy900 = ComposeColor(0xFF2A0A12)
 
         // Warm neutrals / supporting palette
-        val cream = ComposeColor(0xFFF8F1E8)
-        val blush = ComposeColor(0xFFF1DCE1)
+        val cream = ComposeColor(0xFFFAF6EB)
+        val blush = ComposeColor(0xFFEBDAD6)
         val roseMuted = ComposeColor(0xFFBD8E99)
         val pink = ComposeColor(0xFFE8A5B9)
         val beige = ComposeColor(0xFFEBDDCD)
-        val charcoal = ComposeColor(0xFF2D1E22)
-        val neutralSoft = ComposeColor(0xFFF0E6DE)
+        val charcoal = ComposeColor(0xFF282624)
+        val neutralSoft = ComposeColor(0xFFE7E5DB)
         val warmIvory = ComposeColor(0xFFFBF6EE)
         val dustyRose = ComposeColor(0xFFCC9FAB)
         val plum = ComposeColor(0xFF714356)
@@ -44,17 +44,17 @@ object TwoHeartsTokens {
         val bg = cream
         val surface = ComposeColor(0xFFFFFBF6)
         val surfaceElevated = ComposeColor(0xFFFFFDFA)
-        val surfaceWarm = ComposeColor(0xFFF9EFE7)
-        val surfaceBlush = ComposeColor(0xFFF5E2E2)
+        val surfaceWarm = ComposeColor(0xFFF2EDDF)
+        val surfaceBlush = ComposeColor(0xFFF1E3DC)
         val textPrimary = charcoal
-        val textSecondary = ComposeColor(0xFF624D50)
+        val textSecondary = ComposeColor(0xFF554D49)
         /**
          * Tertiary text — captions, timestamps, helper copy.
          * Phase 1: darkened from #9A8D87 (3.00:1 on cream — below the 4.5:1
          * WCAG AA body-text floor) to a value that clears it on every light
          * surface in the system.
          */
-        val textTertiary = ComposeColor(0xFF6E5B51)
+        val textTertiary = ComposeColor(0xFF655B53)
         val textOnAccent = ComposeColor(0xFFFFF8F3)
         val primaryAction = burgundy
 
@@ -68,9 +68,9 @@ object TwoHeartsTokens {
          *    controls, selected chips). Clears the 3:1 non-text floor.
          */
         val border = ComposeColor(0xFFE1CEC4)
-        val borderSubtle = ComposeColor(0xFFE7D2CA)
+        val borderSubtle = ComposeColor(0xFFDBD3C4)
         val borderStrong = ComposeColor(0xFF997B6B)
-        val divider = ComposeColor(0xFFEBDDD4)
+        val divider = ComposeColor(0xFFD9D2C1)
         val overlay = ComposeColor(0x802B2420) // rgba(43, 36, 32, 0.5)
         val overlaySoft = ComposeColor(0x402B2420) // rgba(43, 36, 32, 0.25)
 
@@ -97,7 +97,7 @@ object TwoHeartsTokens {
         val error = ComposeColor(0xFF932F21)
         val errorBg = ComposeColor(0xFFF7E7E3)
         val info = ComposeColor(0xFF44607A)
-        val infoBg = ComposeColor(0xFFE8EFF5)
+        val infoBg = ComposeColor(0xFFDCE8E9)
 
         /**
          * Warm dark surface for transient overlays that must stay dark in
@@ -108,25 +108,25 @@ object TwoHeartsTokens {
 
         // Dark theme overrides
         object Dark {
-            val bg = ComposeColor(0xFF201720)
-            val cream = ComposeColor(0xFF201720)
-            val surface = ComposeColor(0xFF281E26)
-            val surfaceElevated = ComposeColor(0xFF352833)
-            val surfaceWarm = ComposeColor(0xFF2C222B)
-            val surfaceBlush = ComposeColor(0xFF3E2C39)
+            val bg = ComposeColor(0xFF171D24)
+            val cream = ComposeColor(0xFF171D24)
+            val surface = ComposeColor(0xFF1D252D)
+            val surfaceElevated = ComposeColor(0xFF27323D)
+            val surfaceWarm = ComposeColor(0xFF232B32)
+            val surfaceBlush = ComposeColor(0xFF392831)
             val blush = ComposeColor(0xFF432C3C)
-            val neutralSoft = ComposeColor(0xFF32252E)
+            val neutralSoft = ComposeColor(0xFF26313A)
             val beige = ComposeColor(0xFF4C3841)
             val pink = ComposeColor(0xFFC08C9F)
             val textPrimary = ComposeColor(0xFFF7EEE8)
             val charcoal = ComposeColor(0xFFF7EEE8)
-            val textSecondary = ComposeColor(0xFFD3BFC6)
-            val textTertiary = ComposeColor(0xFFB9A5AC)
+            val textSecondary = ComposeColor(0xFFD2CBCD)
+            val textTertiary = ComposeColor(0xFFB9B2B3)
             val textOnAccent = ComposeColor(0xFFFFF8F3)
             val border = ComposeColor(0xFF503944)
-            val borderSubtle = ComposeColor(0xFF4B3543)
+            val borderSubtle = ComposeColor(0xFF45454A)
             val borderStrong = ComposeColor(0xFF9B7B8A)
-            val divider = ComposeColor(0xFF473441)
+            val divider = ComposeColor(0xFF44474B)
             val burgundy = ComposeColor(0xFFE5A5B9)
             val burgundyLight = ComposeColor(0xFFF2BCCB)
             val burgundyDark = ComposeColor(0xFF71344D)
@@ -143,7 +143,7 @@ object TwoHeartsTokens {
             val error = ComposeColor(0xFFF09A88)
             val errorBg = ComposeColor(0xFF452019)
             val info = ComposeColor(0xFF9DBAD4)
-            val infoBg = ComposeColor(0xFF24303B)
+            val infoBg = ComposeColor(0xFF233641)
             val successBg = ComposeColor(0xFF25392B)
             val overlay = ComposeColor(0xA6000000) // rgba(0, 0, 0, 0.65)
             val overlaySoft = ComposeColor(0x59000000) // rgba(0, 0, 0, 0.35)

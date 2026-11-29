@@ -1,7 +1,7 @@
 package com.twohearts.app.ui.screens.us
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import android.net.Uri
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -24,8 +23,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -42,16 +39,11 @@ import com.twohearts.app.data.repository.PlaceRepository
 import com.twohearts.app.data.repository.TimelineEventRepository
 import com.twohearts.app.services.datetime.DateTimeHelper
 import com.twohearts.app.services.relationship.RelationshipService
-import com.twohearts.app.ui.components.CardTone
 import com.twohearts.app.ui.components.CouplePortrait
 import com.twohearts.app.ui.components.ThDivider
 import com.twohearts.app.ui.components.ThEyebrow
 import com.twohearts.app.ui.components.ThIcons
 import com.twohearts.app.ui.components.ThQuietButton
-import com.twohearts.app.ui.components.ThSurfaceCard
-import com.twohearts.app.ui.decorations.DecorationPosition
-import com.twohearts.app.ui.decorations.OnboardingArt
-import com.twohearts.app.ui.decorations.ThDecoration
 import com.twohearts.app.ui.navigation.RoutePath
 import com.twohearts.app.ui.navigation.ShellSearchAction
 import com.twohearts.app.ui.screens.home.UpcomingMoment
@@ -118,7 +110,7 @@ internal fun UsContent(
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     "Us",
-                    style = MaterialTheme.typography.displaySmall,
+                    style = MaterialTheme.typography.displayLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f).semantics { heading() },
                 )
@@ -138,19 +130,16 @@ internal fun UsContent(
                 HubHeading("Our story", Modifier.padding(bottom = spacing.space2))
                 val memory = highlights.memory
                 if (memory == null) {
-                    ThSurfaceCard(tone = CardTone.WARM) {
-                        HubRow(
+                    HubRow(
                             title = "Add a memory",
                             detail = "Save a moment you want to remember.",
                             icon = ThIcons.Image,
                             onClick = { onNavigate(RoutePath.APP_MEMORIES_ADD) },
-                        )
-                    }
+                    )
                 } else {
-                    ThSurfaceCard(
-                        tone = CardTone.WARM,
-                        onClick = { onNavigate("${RoutePath.APP_MEMORIES}/${Uri.encode(memory.id)}") },
-                    ) {
+                    Column(Modifier.fillMaxWidth().clickable(role = Role.Button) {
+                        onNavigate("${RoutePath.APP_MEMORIES}/${Uri.encode(memory.id)}")
+                    }.padding(vertical = spacing.space3)) {
                         ThEyebrow(text = "Latest memory")
                         Text(
                             momentDateLabel(memory.memoryDate),
@@ -245,25 +234,12 @@ private fun RelationshipMilestone(
 ) {
     val spacing = TwoHeartsTokens.Spacing
     val colors = LocalTwoHeartsColors.current
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(TwoHeartsTokens.Radius.xl))
-            .background(Brush.verticalGradient(listOf(colors.surfaceBlush, colors.surfaceWarm))),
-    ) {
-        ThDecoration(
-            art = OnboardingArt.ROSE_LILY_BLOOM,
-            position = DecorationPosition.TOP_END,
-            size = 128.dp,
-            alpha = 0.08f,
-            offsetX = 20.dp,
-            offsetY = (-6).dp,
-        )
+    Box(Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = spacing.space4, vertical = spacing.space5),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            CouplePortrait(owner, partner, maxAvatarSize = 88)
+            CouplePortrait(owner, partner, maxAvatarSize = 72)
             ThDivider(Modifier.padding(top = spacing.space3, bottom = spacing.space4))
             val days = highlights.daysTogether
             val start = highlights.startDate
@@ -301,9 +277,14 @@ private fun RelationshipMilestone(
 private fun NextDate(moment: UpcomingMoment?, onClick: () -> Unit) {
     val spacing = TwoHeartsTokens.Spacing
     val colors = LocalTwoHeartsColors.current
-    ThSurfaceCard(tone = CardTone.GOLD, onClick = onClick) {
+    Column(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(vertical = spacing.space3)) {
         Row(horizontalArrangement = Arrangement.spacedBy(spacing.space3), verticalAlignment = Alignment.CenterVertically) {
-            Icon(ThIcons.Calendar, contentDescription = null, tint = colors.goldInk)
+            if (moment == null) {
+                Icon(ThIcons.Calendar, contentDescription = null, tint = colors.goldInk)
+            } else {
+                Text(moment.dateKey.takeLast(2), Modifier.clearAndSetSemantics {},
+                    style = MaterialTheme.typography.displaySmall, color = colors.goldInk)
+            }
             Column(Modifier.weight(1f)) {
                 if (moment != null) ThEyebrow(text = "Coming up", color = colors.goldInk)
                 Text(
@@ -328,8 +309,8 @@ private fun NextDate(moment: UpcomingMoment?, onClick: () -> Unit) {
 private fun HubHeading(title: String, modifier: Modifier = Modifier) {
     Text(
         title,
-        style = MaterialTheme.typography.titleLarge,
-        color = MaterialTheme.colorScheme.onSurface,
+        style = MaterialTheme.typography.displaySmall,
+        color = MaterialTheme.colorScheme.primary,
         modifier = modifier.semantics { heading() },
     )
 }

@@ -424,6 +424,7 @@ fun TwoHeartsTheme(
     val systemReducedMotion = systemMotionDisabled()
 
     CompositionLocalProvider(
+        androidx.compose.material3.LocalContentColor provides colorScheme.onBackground,
         LocalTwoHeartsColors provides extendedColors,
         LocalTwoHeartsMotion provides TwoHeartsMotion(reduced = reduceMotion || systemReducedMotion),
         LocalDensity provides scaledDensity

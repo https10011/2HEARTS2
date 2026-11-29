@@ -25,7 +25,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.twohearts.app.ui.navigation.LocalShellRoute
 import com.twohearts.app.ui.navigation.ShellSurfaces
@@ -99,7 +98,7 @@ fun ThHeader(
     // what this is. Keeping the second pair a step smaller preserves that
     // hierarchy instead of shouting every screen at the same volume.
     val titleStyle = when (role) {
-        ShellSurfaces.Role.ROOT -> MaterialTheme.typography.headlineSmall
+        ShellSurfaces.Role.ROOT -> MaterialTheme.typography.displaySmall
         ShellSurfaces.Role.DETAIL,
         ShellSurfaces.Role.MODAL -> MaterialTheme.typography.titleMedium
     }
@@ -119,7 +118,7 @@ fun ThHeader(
     ) {
         // Left slot (back affordance). Reserves button width even when empty
         // so the title stays optically centred between absent controls.
-        HeaderSlot(slot = left)
+        if (left != null) HeaderSlot(slot = left)
 
         // Title and its optional count badge share the middle third.
         //
@@ -131,16 +130,14 @@ fun ThHeader(
             modifier = Modifier
                 .weight(1f)
                 .padding(horizontal = TwoHeartsTokens.Spacing.space2),
-            horizontalArrangement = Arrangement.Center,
+            horizontalArrangement = Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = title,
                 style = titleStyle,
                 color = MaterialTheme.colorScheme.onSurface,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Start,
                 modifier = Modifier.weight(1f, fill = false).semantics { heading() },
             )
             if (titleBadge != null) {

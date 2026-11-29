@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -92,7 +93,7 @@ fun ThButton(
 
     val isInteractive = enabled && !loading
     val disabled = !enabled && !loading
-    val shape = RoundedCornerShape(TwoHeartsTokens.Radius.md)
+    val shape = RoundedCornerShape(if (variant == ButtonVariant.PRIMARY) 24.dp else 7.dp)
 
     val container = when {
         disabled && (variant == ButtonVariant.PRIMARY || variant == ButtonVariant.DANGER) ->
@@ -138,12 +139,14 @@ fun ThButton(
                 onClick = onClick,
             )
             .padding(
-                horizontal = TwoHeartsTokens.Spacing.space5,
+                horizontal = if (full) 16.dp else 18.dp,
                 vertical = TwoHeartsTokens.Spacing.space3,
             ),
         contentAlignment = Alignment.Center,
     ) {
+        val hasActionEnd = full && variant == ButtonVariant.PRIMARY && !loading
         Row(
+            modifier = if (hasActionEnd) Modifier.fillMaxWidth() else Modifier,
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
         ) {
@@ -157,7 +160,7 @@ fun ThButton(
                     strokeWidth = 2.dp,
                 )
                 Spacer(modifier = Modifier.width(TwoHeartsTokens.Spacing.space2))
-            } else if (icon != null) {
+            } else if (icon != null && !hasActionEnd) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
@@ -169,10 +172,18 @@ fun ThButton(
 
             Text(
                 text = text,
+                modifier = if (hasActionEnd) Modifier.weight(1f) else Modifier,
                 style = MaterialTheme.typography.labelLarge,
                 color = effectiveContent,
-                textAlign = TextAlign.Center,
+                textAlign = if (hasActionEnd) TextAlign.Start else TextAlign.Center,
             )
+            if (hasActionEnd) {
+                Spacer(Modifier.width(12.dp))
+                Box(Modifier.size(26.dp).background(effectiveContent.copy(alpha = .16f), CircleShape),
+                    contentAlignment = Alignment.Center) {
+                    Icon(icon ?: ThIcons.ChevronRight, null, Modifier.size(18.dp), tint = effectiveContent)
+                }
+            }
         }
     }
 }
