@@ -53,7 +53,7 @@ internal fun YukiRoom(state: YukiState, animate: Boolean, onPet: (() -> Unit)? =
     val dark = MaterialTheme.colorScheme.background.luminance() < .25f
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         Box(
-            Modifier.fillMaxWidth().height((maxWidth / 1.25f).coerceIn(214.dp, 302.dp)).clip(RoundedCornerShape(24.dp))
+            Modifier.fillMaxWidth().height((maxWidth / 1.25f).coerceIn(214.dp, 302.dp)).clip(RoundedCornerShape(topStart = 64.dp, topEnd = 64.dp, bottomStart = 3.dp, bottomEnd = 3.dp))
                 .then(if (onPet == null) Modifier else Modifier.clickable(
                     role = Role.Button, onClickLabel = "Pet Yuki", onClick = onPet,
                 )),

@@ -26,7 +26,7 @@ Source root is app/src/main/java/com/twohearts/app/ui. Status **A** means invent
 | 06 | About | screens/about | Version, local privacy and credits | Colophon with official mark | I/T · inspected samples in Phase-06/evidence |
 | 06 | Security | screens/security | Locked, rejected PIN, enable/change/disable, cancel, reopening | Single-focus private access prompt | I/T · inspected samples in Phase-06/evidence |
 | 06 | Vault | screens/vault | List, add, note/photo/video/document, preview, export warning, deletion, missing file | Private archive with explicit reveal/save controls | I/T · inspected samples in Phase-06/evidence |
-| 07 | Yuki | screens/yuki | Loading/retry, room, idle, play, sleep, feed, drink, pet, accessory, toy, refusal, background | Room fills stage, care controls at its foot and keepsake drawer | A · open |
+| 07 | Yuki | screens/yuki | Loading/retry, room, idle, play, sleep, feed, drink, pet, accessory, toy, refusal, background | Room fills stage, care controls at its foot and keepsake drawer | I/T · inspected samples in Phase-07/evidence |
 | 06 | Shared states | components | Date picker, crop, sheets, confirmation, toast, banner, fields, switch, tabs, video, loading, invalid record | Contextual action hierarchy, safe scrolling, clear recovery | I/T · inspected samples in Phase-06/evidence |
 
 ## Route-level ledger
@@ -79,18 +79,18 @@ AppRouter and PeriodRoutes bind these destinations. The onboarding paths name fl
 | `/app/vault` | VaultHome AddVaultContent VaultContentViewer | I/T · Phase-06/REPORT.md |
 | `/app/vault/add` | VaultHome AddVaultContent VaultContentViewer | I/T · Phase-06/REPORT.md |
 | `/app/vault/content/:contentId` | VaultHome AddVaultContent VaultContentViewer | I/T · Phase-06/REPORT.md |
-| `/app/yuki` | YukiScreen | A |
-| `/app/games` | NavigationActions → Yuki | A |
-| `/app/games/memory-match` | NavigationActions → Yuki | A |
-| `/app/games/word-scramble` | NavigationActions → Yuki | A |
-| `/app/games/couple-trivia` | NavigationActions → Yuki | A |
-| `/app/games/who-knows-who-better` | NavigationActions → Yuki | A |
-| `/app/games/would-you-rather` | NavigationActions → Yuki | A |
-| `/app/games/this-or-that` | NavigationActions → Yuki | A |
-| `/app/games/guess-my-answer` | NavigationActions → Yuki | A |
-| `/app/games/casual-trivia` | NavigationActions → Yuki | A |
-| `/app/games/riddle-room` | NavigationActions → Yuki | A |
-| `/app/games/results` | NavigationActions → Yuki | A |
+| `/app/yuki` | YukiScreen | I/T · Phase-07/REPORT.md |
+| `/app/games` | NavigationActions → Yuki | Redirect tested to Yuki · Phase-07/REPORT.md |
+| `/app/games/memory-match` | NavigationActions → Yuki | Redirect tested to Yuki · Phase-07/REPORT.md |
+| `/app/games/word-scramble` | NavigationActions → Yuki | Redirect tested to Yuki · Phase-07/REPORT.md |
+| `/app/games/couple-trivia` | NavigationActions → Yuki | Redirect tested to Yuki · Phase-07/REPORT.md |
+| `/app/games/who-knows-who-better` | NavigationActions → Yuki | Redirect tested to Yuki · Phase-07/REPORT.md |
+| `/app/games/would-you-rather` | NavigationActions → Yuki | Redirect tested to Yuki · Phase-07/REPORT.md |
+| `/app/games/this-or-that` | NavigationActions → Yuki | Redirect tested to Yuki · Phase-07/REPORT.md |
+| `/app/games/guess-my-answer` | NavigationActions → Yuki | Redirect tested to Yuki · Phase-07/REPORT.md |
+| `/app/games/casual-trivia` | NavigationActions → Yuki | Redirect tested to Yuki · Phase-07/REPORT.md |
+| `/app/games/riddle-room` | NavigationActions → Yuki | Redirect tested to Yuki · Phase-07/REPORT.md |
+| `/app/games/results` | NavigationActions → Yuki | Redirect tested to Yuki · Phase-07/REPORT.md |
 | `/app/settings` | SettingsHomeScreen | I/T · Phase-06/REPORT.md |
 | `/app/settings/profile` | ProfileSettingsScreen | I/T · Phase-06/REPORT.md |
 | `/app/settings/relationship` | RelationshipSettingsScreen | I/T · Phase-06/REPORT.md |

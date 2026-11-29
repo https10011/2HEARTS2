@@ -94,10 +94,6 @@ internal fun YukiHub(
 
     UtilityPage("Yuki’s room", onBack) {
         Column(verticalArrangement = Arrangement.spacedBy(spacing.space4)) {
-            YukiRoom(
-                state, animate && !shelf, refusal = refusal,
-                onPet = if (busy || sleeping) null else { { onAction(YukiAction.PET) } },
-            )
             Column(verticalArrangement = Arrangement.spacedBy(spacing.space1)) {
                 Text(
                     state.name, style = MaterialTheme.typography.displayMedium,
@@ -115,6 +111,10 @@ internal fun YukiHub(
                     color = colors.textSecondary, style = MaterialTheme.typography.bodyMedium,
                 )
             }
+            YukiRoom(
+                state, animate && !shelf, refusal = refusal,
+                onPet = if (busy || sleeping) null else { { onAction(YukiAction.PET) } },
+            )
         }
         if (failed) ThStatusBanner(StatusVariant.ERROR, "Couldn’t save this change. Try again.")
         YukiActions(sleeping, busy, onAction)

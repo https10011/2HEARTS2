@@ -20,11 +20,11 @@ private const val ROOM_HEIGHT = 300f
 internal fun DrawScope.drawYukiRoom(dark: Boolean, activity: YukiActivity, toy: YukiToy) {
     withTransform({ scale(size.width / ROOM_WIDTH, size.height / ROOM_HEIGHT, Offset.Zero) }) {
         val evening = dark || activity == YukiActivity.SLEEPING
-        val wallTop = if (dark) Color(0xFF2A202F) else Color(0xFFF9EDDF)
-        val wallBase = if (dark) Color(0xFF493343) else Color(0xFFF1D1C5)
-        val floor = if (dark) Color(0xFF382A37) else Color(0xFFE2C2AF)
+        val wallTop = if (dark) Color(0xFF1B2735) else Color(0xFFF4EBDA)
+        val wallBase = if (dark) Color(0xFF384451) else Color(0xFFDCC7AE)
+        val floor = if (dark) Color(0xFF2E222D) else Color(0xFFE2C2AF)
         val seam = if (dark) Color(0xFF6C4F5B) else Color(0xFFC99C8B)
-        val rug = if (dark) Color(0xFF674457) else Color(0xFFCB968E)
+        val rug = if (dark) Color(0xFF674457) else Color(0xFFB98073)
         val binding = if (dark) Color(0xFF8B6673) else Color(0xFFEBC2AE)
         drawRect(Brush.verticalGradient(listOf(wallTop, wallBase), endY = 209f), size = Size(ROOM_WIDTH, 209f))
 
@@ -38,6 +38,7 @@ internal fun DrawScope.drawYukiRoom(dark: Boolean, activity: YukiActivity, toy: 
         drawLine(seam.copy(alpha = .25f), Offset(117f, 230f), Offset(56f, 300f))
         drawLine(seam.copy(alpha = .25f), Offset(310f, 230f), Offset(373f, 300f))
 
+        // A stitched oval defines the floor of the diorama and the cat's visual baseline.
         drawOval(seam.copy(alpha = .36f), Offset(43f, 230f), Size(319f, 54f))
         drawOval(rug, Offset(49f, 227f), Size(304f, 52f))
         drawOval(binding, Offset(57f, 233f), Size(288f, 40f), style = Stroke(1.5f))
