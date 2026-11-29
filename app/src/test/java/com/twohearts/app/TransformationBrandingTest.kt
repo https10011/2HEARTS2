@@ -86,13 +86,23 @@ class TransformationBrandingTest {
             val rendered = draw(mark, 192)
             val pixels = IntArray(rendered.width * rendered.height)
             rendered.getPixels(pixels, 0, rendered.width, 0, 0, rendered.width, rendered.height)
-            val tintedPixels = pixels.count {
-                Color.alpha(it) >= 230 &&
-                    abs(Color.red(it) - Color.red(ink)) <= 3 &&
-                    abs(Color.green(it) - Color.green(ink)) <= 3 &&
-                    abs(Color.blue(it) - Color.blue(ink)) <= 3
+            val inkBounds = Rect(rendered.width, rendered.height, 0, 0)
+            var tintedPixels = 0
+            pixels.forEachIndexed { position, pixel ->
+                if (Color.alpha(pixel) >= 230 &&
+                    abs(Color.red(pixel) - Color.red(ink)) <= 3 &&
+                    abs(Color.green(pixel) - Color.green(ink)) <= 3 &&
+                    abs(Color.blue(pixel) - Color.blue(ink)) <= 3
+                ) {
+                    tintedPixels++
+                    val x = position % rendered.width
+                    val y = position / rendered.width
+                    inkBounds.union(x, y, x + 1, y + 1)
+                }
             }
-            assertTrue("Expected the $name ink across the visible strokes, got $tintedPixels pixels", tintedPixels > 500)
+            assertTrue("Expected the $name ink across the visible strokes", tintedPixels > 200)
+            assertTrue("Splash ink bounds were $inkBounds", inkBounds.width() in 73..81)
+            assertTrue("Splash mark should be centered", abs(inkBounds.centerX() - rendered.width / 2) <= 2)
 
             val preview = Bitmap.createBitmap(192, 192, Bitmap.Config.ARGB_8888)
             Canvas(preview).apply {

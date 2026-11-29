@@ -1,5 +1,5 @@
 # Current status
 
-Phase 07 passed 260 debug tests and produced a 27,778,524-byte debug APK. See [its report](Phase-07/REPORT.md) for native renders and limits. Find the exact implementation revision with `git log -1 --format=%H -- VISUAL-REINVENTION/Phase-07/REPORT.md` and compare it with the GitHub Actions run.
+Phases 00–08 have source checkpoints and evidence. The final candidate passed 261 debug tests and 261 release tests, built both APKs, and passed Android lint with zero errors and 23 warnings. [Final phase](Phase-08/REPORT.md) · [Product audit](FINAL-AUDIT.md)
 
-Next implement Phase 08 and run the cross-app Android, accessibility and release checks. Final lint, release tests, runtime and artifact verification belong to Phase 08.
+Resolve the exact candidate SHA with `git log --diff-filter=A --format=%H -- VISUAL-REINVENTION/FINAL-AUDIT.md`. Match it against the GitHub workflow and its `twohearts-delivery-receipt`, which records APK identity and emulator results. Physical TECNO Spark 10 Pro use, hardware frame pacing and hands-on TalkBack remain separate validation checks. [Build Android APK](https://github.com/https10011/2HEARTS2/actions/workflows/build-android.yml)

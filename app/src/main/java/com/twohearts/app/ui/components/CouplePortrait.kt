@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.twohearts.app.data.entity.Profile
 import com.twohearts.app.ui.theme.LocalTwoHeartsColors
+import com.twohearts.app.ui.theme.TextScalingLevel
 import com.twohearts.app.ui.theme.TwoHeartsTokens
 
 /** Two independently sized labels and matching private-media avatars. */
@@ -47,7 +48,10 @@ internal fun CouplePortrait(
             .fillMaxWidth()
             .padding(vertical = TwoHeartsTokens.Spacing.space1),
     ) {
-        val stackPortraits = maxWidth < 430.dp && LocalDensity.current.fontScale >= 1.5f
+        val fontScale = LocalDensity.current.fontScale
+        // Narrow columns split even ordinary given names at the in-app large sizes.
+        val stackPortraits = (maxWidth < 360.dp && fontScale >= TextScalingLevel.EXTRA_LARGE.scale) ||
+            (maxWidth < 430.dp && fontScale >= 1.5f)
         if (stackPortraits) {
             Column(verticalArrangement = Arrangement.spacedBy(TwoHeartsTokens.Spacing.space3)) {
                 PortraitRow(owner, "You", isOwner = true)

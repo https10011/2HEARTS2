@@ -4,8 +4,8 @@ Source root is app/src/main/java/com/twohearts/app/ui. Status **A** means invent
 
 | Phase | Experience | Source | States and interactions | Design treatment | Implementation / verification |
 |---|---|---|---|---|---|
-| 01 | Startup | MainActivity | System splash → bootstrap / retry → first destination | Dedicated vector field; hydrate settings without a delay | T/V · Phase-01/evidence |
-| 01 | Welcome | onboarding/WelcomeScreen | Fresh / resumed / large type | Book cover and a single Begin action | T/V · Phase-01/evidence |
+| 01 | Startup | MainActivity | System splash → bootstrap / retry → first destination | Dedicated vector field; hydrate settings without a delay | T/V · Phase-01/evidence and Phase-08/evidence |
+| 01 | Welcome | onboarding/WelcomeScreen | Fresh / resumed / large type | Book cover and a single Begin action | T/V · Phase-01/evidence and Phase-08/evidence |
 | 03 | Setup | onboarding | Owner, partner, relationship date, personalization, capabilities, PIN, completion, draft restore | Page by page inscription, inline validation, optional photo and skip | I/T · inspected samples in Phase-03/evidence |
 | 02 | Shell | navigation | Five roots, system Back, keyboard, notifications, search, long-label and selected state | Flush dock with a round center seal and measured safe area | I/T · inspected samples in Phase-02/evidence |
 | 02 | Home | screens/home | Missing / one / two portraits, long names, upcoming, notes, mood, Yuki | Portrait frontispiece and timely actions | I/T · inspected samples in Phase-02/evidence |
@@ -35,7 +35,7 @@ AppRouter and PeriodRoutes bind these destinations. The onboarding paths name fl
 
 | Destination | Implementation | Status and evidence |
 |---|---|---|
-| `/onboarding/welcome` | OnboardingFlow / WelcomeScreen | T/V · Phase-01/evidence |
+| `/onboarding/welcome` | OnboardingFlow / WelcomeScreen | T/V · Phase-01/evidence and Phase-08/evidence |
 | `/onboarding/profile` | OnboardingFlow / ProfileSetupScreen | I/T · Phase-03/REPORT.md |
 | `/onboarding/relationship` | OnboardingFlow / RelationshipSetupScreen | I/T · Phase-03/REPORT.md |
 | `/onboarding/personalization` | OnboardingFlow / PersonalizationSetupScreen | I/T · Phase-03/REPORT.md |
@@ -110,17 +110,17 @@ Each entry lists the actual component functions to check in their callers. Inter
 
 | Source file | UI functions | Status |
 |---|---|---|
-| Aliases.kt | Header, EmptyState, Input, Card, ConfirmDialog, TextThButton | A |
+| Aliases.kt | Header, EmptyState, Input, Card, ConfirmDialog, TextThButton | Reviewed through its current header, input and confirmation callers |
 | BrandLogo.kt | BrandLogo | I/T · Phase-02/REPORT.md |
 | Button.kt | ThButton, ThQuietButton | I/T · Phase-03/REPORT.md |
-| ChoiceChip.kt | ThChoiceChip | A |
+| ChoiceChip.kt | ThChoiceChip | Inspected appearance and category choices |
 | ConfirmDialog.kt | ThConfirmDialog | I/T · Phase-06/REPORT.md |
 | CouplePortrait.kt | CouplePortrait, PortraitColumn, PortraitRow, PortraitAvatar, PortraitName | I/T · Phase-02/REPORT.md |
 | DatePicker.kt | ThDatePicker, DatePickerSheet, PickerColumn, ThDateValue | I/T · Phase-06/REPORT.md |
-| Divider.kt | ThDivider | A |
+| Divider.kt | ThDivider | Inspected throughout the revised index and record pages |
 | EmptyState.kt | ThEmptyState | I/T · Phase-04/REPORT.md |
 | Header.kt | ThHeader, HeaderSlot | I/T · Phase-03/REPORT.md |
-| IconButton.kt | ThIconButton | A |
+| IconButton.kt | ThIconButton | Inspected editing, search, calendar and return actions |
 | Input.kt | ThInput | I/T · Phase-04/REPORT.md |
 | LoadingState.kt | ThLoadingState | I/T · Phase-06/REPORT.md |
 | Modal.kt | ThModal | I/T · Phase-06/REPORT.md |
@@ -130,13 +130,13 @@ Each entry lists the actual component functions to check in their callers. Inter
 | RecordEditorLayout.kt | RecordEditorLayout | I/T · Phase-06/REPORT.md |
 | RecordReadingLayout.kt | RecordReadingLayout | I/T · Phase-04/REPORT.md |
 | RecurrencePicker.kt | RecurrencePicker | I/T · Phase-06/REPORT.md |
-| Screen.kt | ThScreen | A |
+| Screen.kt | ThScreen | Inactive helper with no production or test callers |
 | ScreenTopBar.kt | ThTopBarBackAction, ThTopBar | I/T · Phase-06/REPORT.md |
 | SectionTabs.kt | ThSectionTabs | I/T · Phase-05/REPORT.md |
 | StatusBanner.kt | ThStatusBanner | I/T · Phase-06/REPORT.md |
-| SurfaceCard.kt | ThSurfaceCard, ThSectionHeader, ThEyebrow, ThCard, ThTintedBand | A |
-| Switch.kt | ThSwitch | A |
-| Toast.kt | ToastProvider, FeedbackBanner, useToast | A |
+| SurfaceCard.kt | ThSurfaceCard, ThSectionHeader, ThEyebrow | Reviewed the remaining uses and theme contrast tests |
+| Switch.kt | ThSwitch | Inspected reminder scheduling and accessibility labels |
+| Toast.kt | ToastProvider, FeedbackBanner, useToast | Reviewed shell, reminder and editor feedback paths |
 | UtilityIndex.kt | UtilityGroup, UtilityItem, UtilityPage | I/T · Phase-06/REPORT.md |
 | VideoPreviewDialog.kt | VideoPreviewDialog, VideoPreviewDialog | I/T · Phase-06/REPORT.md |
 

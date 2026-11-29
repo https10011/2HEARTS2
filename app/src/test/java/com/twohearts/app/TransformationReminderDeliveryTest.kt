@@ -1,5 +1,6 @@
 package com.twohearts.app
 
+import android.Manifest
 import android.app.Application
 import android.app.NotificationManager
 import android.content.ComponentName
@@ -185,6 +186,7 @@ class TransformationReminderDeliveryTest {
         assertEquals(ListenableWorker.Result.success(), worker(app, due.id, at).doWork())
         assertEquals(0, db.notificationCenterDao().count())
         assertTrue(androidAlerts.allNotifications.isEmpty())
+        shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
         androidAlerts.setNotificationsEnabled(true)
         assertEquals(ListenableWorker.Result.success(), worker(app, due.id, at).doWork())
         assertEquals(ListenableWorker.Result.success(), worker(app, due.id, at).doWork())

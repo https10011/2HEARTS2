@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TwoHearts.Navigation" parent="Theme.TwoHearts.Base">
+        <item name="android:navigationBarColor">@color/twohearts_launch_surface</item>
+        <item name="android:windowLightNavigationBar">@bool/twohearts_launch_light_bars</item>
+    </style>
+    <style name="Theme.TwoHearts" parent="Theme.TwoHearts.Navigation" />
+</resources>

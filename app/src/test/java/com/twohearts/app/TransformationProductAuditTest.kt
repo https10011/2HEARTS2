@@ -43,6 +43,36 @@ class TransformationProductAuditTest {
     private val out = File("build/transformation-20")
 
     @Test
+    fun normalSizeTextAndPrimaryActionsKeepTheirContrastInBothThemes() {
+        val seen = mutableSetOf<Boolean>()
+        for (dark in listOf(false, true)) {
+            NativeComposeScene(out).use { scene ->
+                scene.setContent {
+                    TwoHeartsTheme(darkTheme = dark) {
+                        val colors = LocalTwoHeartsColors.current
+                        val scheme = MaterialTheme.colorScheme
+                        assertReadable("Page text", scheme.onBackground, scheme.background)
+                        assertReadable("Supporting text", colors.textSecondary, scheme.background)
+                        assertReadable("Primary action", colors.onPrimaryAction, colors.primaryAction)
+                        assertReadable("Error status", colors.error, colors.errorBg)
+                        assertReadable("Success status", colors.success, colors.successBg)
+                        assertReadable("Warning status", colors.warning, colors.warningBg)
+                        seen += dark
+                    }
+                }
+                scene.layout(scene.activityView)
+            }
+        }
+        assertEquals(setOf(false, true), seen)
+    }
+
+    private fun assertReadable(label: String, foreground: Color, background: Color) {
+        val light = maxOf(foreground.luminance(), background.luminance())
+        val dark = minOf(foreground.luminance(), background.luminance())
+        assertTrue("$label contrast was ${(light + .05f) / (dark + .05f)}", (light + .05f) / (dark + .05f) >= 4.5f)
+    }
+
+    @Test
     fun largeConfirmationKeepsBothActionsVisibleWhileTheExplanationScrolls() {
         val open = mutableStateOf(true)
         val busy = mutableStateOf(false)

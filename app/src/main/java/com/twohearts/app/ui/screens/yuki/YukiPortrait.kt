@@ -8,7 +8,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,8 +36,9 @@ import kotlinx.coroutines.withContext
 internal fun YukiPortrait(activity: YukiActivity, mood: YukiMood, modifier: Modifier = Modifier, accessory: String? = null) {
     val pose = yukiRestingPose(activity, mood)
     val ctx = LocalContext.current.applicationContext
-    val art by produceState<ImageBitmap?>(YukiArt.cached(pose)?.asImageBitmap(), ctx, pose) {
-        value = withContext(Dispatchers.IO) {
+    var art by remember(ctx) { mutableStateOf<ImageBitmap?>(YukiArt.cached(pose)?.asImageBitmap()) }
+    LaunchedEffect(ctx, pose) {
+        art = withContext(Dispatchers.IO) {
             (YukiArt.load(ctx, pose) ?: YukiArt.load(ctx, YukiPose.SIT))?.asImageBitmap()
         }
     }

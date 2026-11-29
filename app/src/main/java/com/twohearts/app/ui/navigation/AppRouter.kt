@@ -257,9 +257,10 @@ internal fun AppRouter(
                     // not invent one.
                     val context = LocalContext.current.applicationContext
                     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
-                    val yukiPresence by produceState<YukiPresence?>(null, context, lifecycle) {
+                    var yukiPresence by remember(context) { mutableStateOf<YukiPresence?>(null) }
+                    LaunchedEffect(context, lifecycle) {
                         if (lifecycle == Lifecycle.State.RESUMED) {
-                            value = withContext(Dispatchers.IO) {
+                            yukiPresence = withContext(Dispatchers.IO) {
                                 runCatching { yukiPresenceFor(context) }.getOrNull()
                             }
                         }

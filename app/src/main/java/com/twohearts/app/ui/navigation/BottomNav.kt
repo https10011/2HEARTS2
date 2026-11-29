@@ -1,5 +1,6 @@
 package com.twohearts.app.ui.navigation
 
+import android.graphics.Typeface
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -37,10 +38,14 @@ import com.twohearts.app.ui.theme.LocalTwoHeartsColors
 import com.twohearts.app.ui.theme.LocalTwoHeartsMotion
 import com.twohearts.app.ui.theme.TwoHeartsTokens
 
+private val CondensedDockTypeface by lazy {
+    FontFamily(Typeface.create("sans-serif-condensed", Typeface.NORMAL))
+}
+
 @Composable
 internal fun bottomNavLabelStyle() = if (LocalDensity.current.fontScale > 1.2f) {
     MaterialTheme.typography.labelSmall.copy(
-        fontFamily = FontFamily(android.graphics.Typeface.create("sans-serif-condensed", android.graphics.Typeface.NORMAL)),
+        fontFamily = CondensedDockTypeface,
         letterSpacing = 0.sp,
     )
 } else MaterialTheme.typography.labelMedium
@@ -56,6 +61,7 @@ fun BottomNav(
     val paper = MaterialTheme.colorScheme.surface
     val colors = LocalTwoHeartsColors.current
     val density = LocalDensity.current
+    val labelStyle = bottomNavLabelStyle()
     Column(modifier.fillMaxWidth().background(paper).windowInsetsPadding(WindowInsets.navigationBars)) {
         Column(Modifier.onSizeChanged { onBodyHeight(with(density) { it.height.toDp() }) }) {
             HorizontalDivider(color = colors.borderStrong, thickness = Dp.Hairline)
@@ -90,7 +96,7 @@ fun BottomNav(
                                 }
                             } else Icon(item.icon, null, Modifier.size(22.dp), tint = ink)
                         }
-                        Text(item.label, Modifier.clearAndSetSemantics {}, style = bottomNavLabelStyle(),
+                        Text(item.label, Modifier.clearAndSetSemantics {}, style = labelStyle,
                             color = ink, textAlign = TextAlign.Center)
                         Spacer(Modifier.padding(top = 2.dp).width(18.dp).height(2.dp)
                             .background(if (active) ink else Color.Transparent, CircleShape))

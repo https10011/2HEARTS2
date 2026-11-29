@@ -7,7 +7,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -27,7 +26,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.twohearts.app.ui.theme.LocalTwoHeartsColors
 import com.twohearts.app.ui.theme.ThTextStyles
 import com.twohearts.app.ui.theme.TwoHeartsTokens
@@ -168,45 +166,5 @@ fun ThEyebrow(
         modifier = modifier,
         style = ThTextStyles.eyebrow,
         color = color,
-    )
-}
-
-/**
- * ThCard — the static content container, kept under its original name.
- *
- * Phase 1 collapsed the separate `Card.kt` implementation into
- * [ThSurfaceCard], so every card in the app — static or tappable — shares
- * one container treatment (white surface, hairline border, no shadow)
- * rather than the elevated Material `Card` it used to wrap.
- */
-@Composable
-fun ThCard(
-    modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    ThSurfaceCard(modifier = modifier, content = content)
-}
-
-/**
- * ThTintedBand — a full-bleed horizontal band of tinted surface used to
- * break a long screen into emotional chapters. Distinct from a card: it
- * runs edge to edge and carries no border.
- */
-@Composable
-fun ThTintedBand(
-    modifier: Modifier = Modifier,
-    color: Color = LocalTwoHeartsColors.current.surfaceBlush,
-    content: @Composable RowScope.() -> Unit,
-) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(color)
-            .padding(
-                horizontal = TwoHeartsTokens.Spacing.screenGutter,
-                vertical = TwoHeartsTokens.Spacing.space5,
-            ),
-        verticalAlignment = Alignment.CenterVertically,
-        content = content,
     )
 }

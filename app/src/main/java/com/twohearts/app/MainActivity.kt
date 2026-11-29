@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.core.view.WindowCompat
 import com.twohearts.app.ui.navigation.AppRouter
 import com.twohearts.app.ui.theme.TwoHeartsTheme
 import com.twohearts.app.ui.components.ThLoadingState
@@ -68,6 +69,12 @@ class MainActivity : ComponentActivity() {
                 "dark" -> true
                 "light" -> false
                 else -> isSystemDark
+            }
+
+            LaunchedEffect(darkMode) {
+                val bars = WindowCompat.getInsetsController(window, window.decorView)
+                bars.isAppearanceLightStatusBars = !darkMode
+                bars.isAppearanceLightNavigationBars = !darkMode
             }
 
             var isInitialized by remember { mutableStateOf(false) }

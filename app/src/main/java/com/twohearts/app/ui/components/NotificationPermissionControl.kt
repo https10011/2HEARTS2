@@ -60,7 +60,9 @@ internal fun rememberNotificationPermissionControl(
     return NotificationPermissionControl(
         action = action,
         request = {
-            if (action == NotificationPermissionAction.REQUEST && !requestedHere) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                action == NotificationPermissionAction.REQUEST && !requestedHere
+            ) {
                 requestedHere = true
                 onRequested()
                 launcher.launch(Manifest.permission.POST_NOTIFICATIONS)

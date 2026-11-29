@@ -55,14 +55,13 @@ import com.twohearts.app.data.repository.NoteRepository
 import com.twohearts.app.data.repository.ReminderRepository
 import com.twohearts.app.services.datetime.DateTimeHelper
 import com.twohearts.app.services.relationship.RelationshipService
-import com.twohearts.app.ui.components.CardTone
+import com.twohearts.app.ui.components.DateLeaf
 import com.twohearts.app.ui.components.CouplePortrait
 import com.twohearts.app.ui.components.ThEyebrow
 import com.twohearts.app.ui.components.ThIcons
 import com.twohearts.app.ui.components.ThIconButton
 import com.twohearts.app.ui.components.ThQuietButton
 import com.twohearts.app.ui.components.ThSectionHeader
-import com.twohearts.app.ui.components.ThSurfaceCard
 import com.twohearts.app.ui.navigation.RoutePath
 import com.twohearts.app.ui.navigation.ShellSearchAction
 import com.twohearts.app.ui.screens.yuki.YukiPortrait
@@ -288,31 +287,32 @@ private fun UpcomingMomentSection(moment: UpcomingMoment?, onNavigate: (String) 
         return
     }
 
-    ThSurfaceCard(tone = CardTone.GOLD, onClick = { onNavigate(RoutePath.APP_IMPORTANT_DATES) }) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(TwoHeartsTokens.Spacing.space3),
-        ) {
-            Icon(ThIcons.Calendar, null, Modifier.size(24.dp), tint = thColors.goldInk)
-            Column(Modifier.weight(1f)) {
-                ThEyebrow(text = "Coming up", color = thColors.goldInk)
-                Spacer(Modifier.height(TwoHeartsTokens.Spacing.tightGap))
-                Text(
-                    text = moment.title,
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = "${momentDateLabel(moment.dateKey)} · ${relativeDayLabel(moment.daysAway)}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = thColors.textSecondary,
-                )
-            }
-            Icon(ThIcons.ChevronRight, null, Modifier.size(20.dp), tint = thColors.goldInk)
+    HorizontalDivider(color = thColors.borderStrong)
+    Row(
+        modifier = Modifier.fillMaxWidth().heightIn(min = TwoHeartsTokens.Dimensions.touchTargetMin)
+            .clickable(role = Role.Button) { onNavigate(RoutePath.APP_IMPORTANT_DATES) }
+            .padding(vertical = TwoHeartsTokens.Spacing.space3),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(TwoHeartsTokens.Spacing.space3),
+    ) {
+        runCatching { java.time.LocalDate.parse(moment.dateKey) }.getOrNull()?.let { DateLeaf(it) }
+        Column(Modifier.weight(1f)) {
+            ThEyebrow(text = "Coming up", color = thColors.goldInk)
+            Spacer(Modifier.height(TwoHeartsTokens.Spacing.tightGap))
+            Text(
+                text = moment.title,
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = "${momentDateLabel(moment.dateKey)} · ${relativeDayLabel(moment.daysAway)}",
+                style = MaterialTheme.typography.bodySmall,
+                color = thColors.textSecondary,
+            )
         }
+        Icon(ThIcons.ChevronRight, null, Modifier.size(20.dp), tint = thColors.goldInk)
     }
 }
 
@@ -432,10 +432,12 @@ private fun MoodSection(mood: MoodEntry?, onNavigate: (String) -> Unit) {
     val thColors = LocalTwoHeartsColors.current
     val label = mood.moodValue.replaceFirstChar { it.uppercase() }
 
-    ThSurfaceCard(
-        tone = CardTone.BLUSH,
-        onClick = { onNavigate(RoutePath.APP_MOOD) },
-        modifier = Modifier.semantics { contentDescription = "Today's mood: $label" },
+    HorizontalDivider(color = thColors.borderSubtle)
+    Column(
+        Modifier.fillMaxWidth().heightIn(min = TwoHeartsTokens.Dimensions.touchTargetMin)
+            .clickable(role = Role.Button) { onNavigate(RoutePath.APP_MOOD) }
+            .semantics { contentDescription = "Today's mood: $label" }
+            .padding(vertical = TwoHeartsTokens.Spacing.space3),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
@@ -478,15 +480,17 @@ private fun MoodSection(mood: MoodEntry?, onNavigate: (String) -> Unit) {
 private fun YukiSection(presence: YukiPresence?, onNavigate: (String) -> Unit) {
     val thColors = LocalTwoHeartsColors.current
 
-    ThSurfaceCard(
-        tone = CardTone.WARM,
-        onClick = { onNavigate(RoutePath.APP_YUKI) },
-        modifier = Modifier.semantics {
+    HorizontalDivider(color = thColors.borderSubtle)
+    Column(
+        modifier = Modifier.fillMaxWidth().heightIn(min = TwoHeartsTokens.Dimensions.touchTargetMin)
+            .clickable(role = Role.Button) { onNavigate(RoutePath.APP_YUKI) }
+            .padding(vertical = TwoHeartsTokens.Spacing.space3)
+            .semantics {
             contentDescription = if (presence == null) "Open Yuki’s room" else "${presence.name}, ${presence.statusLine}"
         },
     ) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
-            val compact = maxWidth < 278.dp && LocalDensity.current.fontScale >= 1.5f
+            val compact = maxWidth < 310.dp && LocalDensity.current.fontScale >= 1.5f
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(TwoHeartsTokens.Spacing.space3),

@@ -17,7 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -90,8 +90,9 @@ fun AddVaultContent(
             }
             if (chosen != null) {
                 val resolver = LocalContext.current.contentResolver
-                val name by produceState<String?>(null, chosen) {
-                    value = withContext(Dispatchers.IO) {
+                var name by remember(chosen) { mutableStateOf<String?>(null) }
+                LaunchedEffect(chosen, resolver) {
+                    name = withContext(Dispatchers.IO) {
                         runCatching {
                             resolver.query(chosen, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
                                 ?.use { if (it.moveToFirst()) it.getString(0) else null }

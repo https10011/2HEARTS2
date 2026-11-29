@@ -21,7 +21,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,6 +30,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.twohearts.app.data.entity.ImportantDate
@@ -109,19 +110,23 @@ fun ImportantDatesScreen(
             }
             orderedUpcoming.firstOrNull()?.let { (date, occurrence) ->
                 item(key = date.id) {
-                    Row(
-                        Modifier.fillMaxWidth().clickable(onClickLabel = "Edit date") { editingId = date.id; showEditor = true }
-                            .padding(vertical = spacing.space3),
-                        horizontalArrangement = Arrangement.spacedBy(spacing.space3),
-                    ) {
-                        occurrence?.let { DateLeaf(it) }
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
-                            ThEyebrow("Next important date", color = colors.goldInk)
-                            Text(date.title, style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onSurface)
-                            if (occurrence != null) {
-                                Text(dateDistance(today, occurrence), style = MaterialTheme.typography.titleMedium, color = colors.goldInk)
+                    val modifier = Modifier.fillMaxWidth().clickable(onClickLabel = "Edit date") {
+                        editingId = date.id
+                        showEditor = true
+                    }.padding(vertical = spacing.space3)
+                    val stacked = LocalConfiguration.current.screenWidthDp <= 411 &&
+                        LocalDensity.current.fontScale >= 1.5f
+                    if (stacked) {
+                        Column(modifier, verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
+                            if (occurrence != null) DateLeaf(occurrence)
+                            UpcomingDateDetails(date, occurrence, today)
+                        }
+                    } else {
+                        Row(modifier, horizontalArrangement = Arrangement.spacedBy(spacing.space3)) {
+                            if (occurrence != null) DateLeaf(occurrence)
+                            Column(Modifier.weight(1f)) {
+                                UpcomingDateDetails(date, occurrence, today)
                             }
-                            DateMetadata(date, occurrence)
                         }
                     }
                 }
@@ -159,6 +164,19 @@ fun ImportantDatesScreen(
             },
             onDelete = item?.let { { onDeleteDate(it) } },
         )
+    }
+}
+
+@Composable
+private fun UpcomingDateDetails(date: ImportantDate, occurrence: LocalDate?, today: LocalDate) {
+    val colors = LocalTwoHeartsColors.current
+    Column(verticalArrangement = Arrangement.spacedBy(TwoHeartsTokens.Spacing.space2)) {
+        ThEyebrow("Next important date", color = colors.goldInk)
+        Text(date.title, style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onSurface)
+        if (occurrence != null) {
+            Text(dateDistance(today, occurrence), style = MaterialTheme.typography.titleMedium, color = colors.goldInk)
+        }
+        DateMetadata(date, occurrence)
     }
 }
 

@@ -29,7 +29,8 @@ Yuki uses a Kotlin behavior controller and Compose Canvas. Its motion clock paus
 
 ## Project records
 
-- The 23-stage master transformation roadmap defines the current work and verification gates. The tracker links each stage to its implementation, evidence, and GitHub checks. [Master roadmap](Transformation/TWOHEARTS-MASTER-TRANSFORMATION-ROADMAP.md) · [Progress](Transformation/TRANSFORMATION-PROGRESS.md)
+- The active visual reinvention records the current design, coverage and verification gates. [Roadmap](VISUAL-REINVENTION/TWOHEARTS-MASTER-VISUAL-REINVENTION-ROADMAP.md) · [Status](VISUAL-REINVENTION/CURRENT-STATUS.md)
+- The 23-stage master transformation roadmap documents the previous release. The tracker links each stage to its implementation, evidence, and GitHub checks. [Master roadmap](Transformation/TWOHEARTS-MASTER-TRANSFORMATION-ROADMAP.md) · [Progress](Transformation/TRANSFORMATION-PROGRESS.md)
 - The migration and UI/UX reports document prior implementation, technical decisions, and Android crash evidence. The completed master plans and the legacy React/Vite/Capacitor source are archived. [Migration reports](Migration/) · [UI/UX reports](UI-UX/) · [Archived plans](Archive/Planning/) · [Legacy archive](Archive/)
 
 ## License

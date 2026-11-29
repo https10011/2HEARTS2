@@ -1,13 +1,17 @@
 package com.twohearts.app.services.notification
 
+import android.Manifest
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import androidx.room.withTransaction
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
@@ -239,5 +243,8 @@ private suspend fun deliverReminder(
         .setSmallIcon(R.drawable.brand_logo_mark).setContentTitle(entry.title).setContentText(entry.body)
         .setContentIntent(contentIntent).setAutoCancel(true)
         .setVisibility(NotificationCompat.VISIBILITY_SECRET).build()
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+    ) return@claimReminderDelivery
     NotificationManagerCompat.from(context).notify(entry.id, 1, notification)
 }
