@@ -1,5 +1,7 @@
 package com.twohearts.app.ui.components
 
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -129,7 +131,11 @@ fun ThInput(
                 .fillMaxWidth()
                 .heightIn(min = fieldMinHeight)
                 .background(if (isEditable) MaterialTheme.colorScheme.surface else thColors.surfaceWarm, shape)
-                .border(BorderStroke(borderWidth, borderColor), shape)
+                .drawBehind {
+                    val stroke = borderWidth.toPx()
+                    val y = size.height - stroke / 2
+                    drawLine(borderColor, Offset(0f, y), Offset(size.width, y), stroke)
+                }
                 .semantics {
                     val accessibleLabel = label.ifBlank { placeholder }
                     if (accessibleLabel.isNotBlank()) contentDescription = accessibleLabel

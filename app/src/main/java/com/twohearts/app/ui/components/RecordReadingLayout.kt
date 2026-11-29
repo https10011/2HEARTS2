@@ -65,11 +65,15 @@ internal fun RecordReadingLayout(
                 Column(verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
                     ThEyebrow(headingDetail, color = MaterialTheme.colorScheme.primary)
                     Text(
-                        title, style = MaterialTheme.typography.displayMedium, color = MaterialTheme.colorScheme.onBackground,
+                        title, style = MaterialTheme.typography.displayLarge, color = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.semantics { heading() },
                     )
                 }
-                body?.takeIf(String::isNotBlank)?.let { Text(it, style = ThTextStyles.reading, color = colors.textSecondary) }
+                ThDivider()
+                body?.takeIf(String::isNotBlank)?.let {
+                    Text(it, Modifier.padding(vertical = spacing.space3), style = ThTextStyles.reading,
+                        color = MaterialTheme.colorScheme.onBackground)
+                }
                 ThDivider()
                 Column(verticalArrangement = Arrangement.spacedBy(spacing.space1)) {
                     Text(

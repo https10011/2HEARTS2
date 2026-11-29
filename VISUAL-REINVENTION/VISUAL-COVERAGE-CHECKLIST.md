@@ -11,10 +11,10 @@ Source root is app/src/main/java/com/twohearts/app/ui. Status **A** means invent
 | 02 | Home | screens/home | Missing / one / two portraits, long names, upcoming, notes, mood, Yuki | Portrait frontispiece and timely actions | I/T · inspected samples in Phase-02/evidence |
 | 03 | Us | screens/us | First visit, dated, populated, missing records and feature links | Relationship contents with date gutter and grouped chapter links | I/T · inspected samples in Phase-03/evidence |
 | 03 | More | screens/more | Search, notification, settings and feature entry points | Scannable functional index | I/T · inspected samples in Phase-03/evidence |
-| 04 | Memories | screens/memories | Gallery, text only, detail, add, edit, photo / video preview, delete, failed media | Contact sheet, captioned photo plate and media-first editor | A · open |
-| 04 | Notes | screens/notes | List, favorite/shared/category, search, add/edit, reader, delete, missing | Letter index, writing surface and quiet reader | A · open |
-| 04 | Timeline | screens/timeline | Month groups, empty, add/edit/detail, unknown date, deletion | Date gutter with a continuous chronology | A · open |
-| 04 | Places | screens/places | Category selector, new/edit/detail, missing photo, delete | Travel folio, local photo and location caption | A · open |
+| 04 | Memories | screens/memories | Gallery, text only, detail, add, edit, photo / video preview, delete, failed media | Contact sheet, captioned photo plate and media-first editor | I/T · inspected samples in Phase-04/evidence |
+| 04 | Notes | screens/notes | List, favorite/shared/category, search, add/edit, reader, delete, missing | Letter index, writing surface and quiet reader | I/T · inspected samples in Phase-04/evidence |
+| 04 | Timeline | screens/timeline | Month groups, empty, add/edit/detail, unknown date, deletion | Date gutter with a continuous chronology | I/T · inspected samples in Phase-04/evidence |
+| 04 | Places | screens/places | Category selector, new/edit/detail, missing photo, delete | Travel folio, local photo and location caption | I/T · inspected samples in Phase-04/evidence |
 | 05 | Important dates | screens/importantdates | Upcoming, repeat, add/edit, date picker, deletion, empty | Calendar leaf and subsequent entries | A · open |
 | 05 | Reminders | screens/reminders | Pending/completed, overdue, detail, editor, repeat, opt out, delete | Agenda with due column, explicit completion action | A · open |
 | 05 | Notifications | screens/notifications | Read/unread, empty, clear, open target, settings | Grouped delivery log with accessible status | A · open |

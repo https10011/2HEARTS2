@@ -1,5 +1,7 @@
 package com.twohearts.app.ui.screens.notes
 
+import com.twohearts.app.ui.components.CollectionPrint
+import com.twohearts.app.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -77,7 +79,7 @@ fun NotesHome(
             ThEmptyState(
                 title = "A quiet place for your words",
                 description = "Keep a letter, a shared thought, or something you want to remember.",
-                visual = { Icon(ThIcons.Note, null, Modifier.size(48.dp), tint = colors.roseDeep) },
+                visual = { CollectionPrint(R.drawable.print_letters) },
                 actionLabel = "Write your first note", onAction = onAddNote,
                 modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()),
             )
@@ -141,14 +143,13 @@ private fun NoteEntry(note: Note, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(spacing.space3),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(category.icon, null, Modifier.size(22.dp), tint = colors.roseDeep)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing.space1)) {
-            ThEyebrow("${category.label} · ${DateTimeHelper.formatDisplay(note.updatedAt)}")
-            Text(note.title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground,
+            ThEyebrow("${category.label} · ${DateTimeHelper.formatDisplay(note.updatedAt)}", color = colors.roseDeep)
+            Text(note.title, style = MaterialTheme.typography.displaySmall, color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 3, overflow = TextOverflow.Ellipsis)
             Text(note.content.replace('\n', ' '), style = MaterialTheme.typography.bodyMedium, color = colors.textSecondary,
                 maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
-        Icon(ThIcons.ChevronRight, null, Modifier.size(20.dp), tint = colors.textSecondary)
+        Icon(category.icon, null, Modifier.size(22.dp), tint = colors.roseDeep)
     }
 }

@@ -1,5 +1,8 @@
 package com.twohearts.app.ui.screens.memories
 
+import androidx.compose.foundation.layout.aspectRatio
+import com.twohearts.app.ui.components.CollectionPrint
+import com.twohearts.app.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -64,7 +67,7 @@ fun MemoriesHome(
                 title = "Your story starts here",
                 description = "Save a photo, a date, or a few words from a moment you want to keep.",
                 modifier = Modifier.fillMaxSize().padding(insets).verticalScroll(rememberScrollState()),
-                visual = { Icon(ThIcons.PhotoLibrary, null, Modifier.size(52.dp), tint = colors.roseDeep) },
+                visual = { CollectionPrint(R.drawable.print_camera) },
                 actionLabel = "Save your first memory", onAction = onAddMemory,
             )
         } else {
@@ -73,15 +76,15 @@ fun MemoriesHome(
                 contentPadding = PaddingValues(horizontal = spacing.screenGutter, vertical = spacing.space4),
             ) {
                 item(key = featured.id) {
-                    ThSurfaceCard(tone = CardTone.WARM, onClick = { onMemoryClick(featured.id) }) {
+                    Column(Modifier.fillMaxWidth().clickable(role = Role.Button) { onMemoryClick(featured.id) }) {
                         Column(verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
                             val attachments = media[featured.id].orEmpty()
                             attachments.firstOrNull()?.let { asset ->
-                                MemoryMediaFrame(MemoryMediaSource(asset), Modifier.fillMaxWidth().height(188.dp))
+                                MemoryMediaFrame(MemoryMediaSource(asset), Modifier.fillMaxWidth().aspectRatio(1.45f))
                             }
                             ThEyebrow(DateTimeHelper.formatDisplay(featured.memoryDate))
                             Text(
-                                featured.title, style = MaterialTheme.typography.displaySmall,
+                                featured.title, style = MaterialTheme.typography.displayMedium,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 3, overflow = TextOverflow.Ellipsis,
                             )

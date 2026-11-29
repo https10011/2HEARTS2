@@ -1,3 +1,5 @@
 # Current status
 
-Phase 03 passed 259 debug tests and assembled a 27,778,147-byte debug APK. See [its report](Phase-03/REPORT.md) for native renders and the remaining long-name check. Find its exact revision with `git log -1 --format=%H -- VISUAL-REINVENTION/Phase-03/REPORT.md` and compare against the hosted run. Phase 04 comes next.
+Phase 04 passed 260 debug tests and produced a 27,778,450-byte debug APK. See [its report](Phase-04/REPORT.md) for native renders and limits. Find the exact implementation revision with `git log -1 --format=%H -- VISUAL-REINVENTION/Phase-04/REPORT.md` and compare it with the GitHub Actions run.
+
+Next implement Phase 05 for reminders, notifications, important dates, mood and period. Final lint, release tests, runtime and artifact verification belong to Phase 08.

@@ -18,3 +18,7 @@ The welcome cover's spine, foil lines and two corner stitches are original Compo
 ## Phase 03 floral archive
 
 The visual direction uses portraits and printed rules to frame setup and relationship pages. The 20 SVGs removed from app/src/main/assets/decorations match the corresponding sources under Archive/Legacy-React-Vite-Capacitor/src/assets/decorations byte for byte. Three derived PNGs and their development generator were removed from active use.
+
+## Phase 04 collection illustrations
+
+The camera, letters, chronology and folded map are original illustrations for TwoHearts drawn as Android vector paths. They are bundled as `app/src/main/res/drawable/print_camera.xml`, `print_letters.xml`, `print_timeline.xml` and `print_places.xml`. They depict collection types in empty states and are marked decorative. No external artwork or runtime dependency was used.

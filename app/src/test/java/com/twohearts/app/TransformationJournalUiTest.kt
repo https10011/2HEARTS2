@@ -25,6 +25,9 @@ import com.twohearts.app.ui.screens.places.CreatePlace
 import com.twohearts.app.ui.screens.places.PlaceDetail
 import com.twohearts.app.ui.screens.places.PlacesHome
 import com.twohearts.app.ui.theme.TwoHeartsTheme
+import com.twohearts.app.ui.screens.memories.MemoriesHome
+import com.twohearts.app.ui.screens.notes.NotesHome
+import com.twohearts.app.ui.screens.timeline.TimelineHome
 import java.io.File
 import java.time.LocalDate
 import kotlinx.coroutines.runBlocking
@@ -58,6 +61,34 @@ class TransformationJournalUiTest {
         startDate = "2024-02-26", endDate = today.toString(), flowLevel = "medium", note = "The note I saved for myself.",
         profileId = "owner", id = "saved-cycle", createdAt = stamp, updatedAt = stamp,
     )
+
+    @Test
+    @Config(qualifiers = "en-rUS-w320dp-h618dp-mdpi")
+    fun illustratedEmptyCollectionsKeepTheirFirstActionReachable() {
+        val labels = listOf("Save your first memory", "Write your first note", "Add your first moment", "Save a place")
+        val content = listOf<@Composable (() -> Unit) -> Unit>(
+            { add -> MemoriesHome(emptyList(), {}, add, {}) },
+            { add -> NotesHome(emptyList(), {}, add, {}) },
+            { add -> TimelineHome(emptyList(), {}, add, {}) },
+            { add -> PlacesHome(emptyList(), {}, add, {}) },
+        )
+        content.forEachIndexed { index, screen ->
+            var creations = 0
+            NativeComposeScene(File("build/reinvention-collections")).use { scene ->
+                scene.setContent {
+                    TwoHeartsTheme(darkTheme = index % 2 == 1, textSizeScale = 2f, reduceMotion = true) {
+                        screen { creations++ }
+                    }
+                }
+                scene.capture(scene.activityView, "first-use-${index + 1}")
+                if (!scene.click(labels[index])) {
+                    assertTrue(scene.scrollActivityBy(320f))
+                    assertTrue(scene.click(labels[index]))
+                }
+                assertEquals(1, creations)
+            }
+        }
+    }
 
     @Test
     fun nativePlacesListFiltersOldCategoryAndOpensTheLocalPlace() = withPlacePhoto { media ->

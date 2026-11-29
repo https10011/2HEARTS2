@@ -1,5 +1,7 @@
 package com.twohearts.app.ui.screens.places
 
+import com.twohearts.app.ui.components.CollectionPrint
+import com.twohearts.app.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -79,7 +81,7 @@ fun PlacesHome(
                 ThEmptyState(
                     title = "Places in your story",
                     description = "Keep the address, a photo, or a few words about why a place matters.",
-                    visual = { Icon(ThIcons.MapPin, null, tint = colors.roseDeep) },
+                    visual = { CollectionPrint(R.drawable.print_places) },
                 )
             } else {
                 item {
@@ -109,7 +111,7 @@ private fun PlaceRow(place: Place, photo: MediaAsset?, featured: Boolean, onClic
         verticalArrangement = Arrangement.spacedBy(spacing.space3),
     ) {
         if (featured && photo != null) {
-            MemoryMediaFrame(MemoryMediaSource(photo), Modifier.fillMaxWidth().aspectRatio(1.9f))
+            MemoryMediaFrame(MemoryMediaSource(photo), Modifier.fillMaxWidth().aspectRatio(1.55f))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(spacing.space3), verticalAlignment = Alignment.Top) {
             if (!featured) {
@@ -123,7 +125,7 @@ private fun PlaceRow(place: Place, photo: MediaAsset?, featured: Boolean, onClic
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing.space1)) {
                 ThEyebrow(placeCategoryLabel(place.category), color = colors.roseDeep)
-                Text(place.name, style = if (featured) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge)
+                Text(place.name, style = if (featured) MaterialTheme.typography.displayMedium else MaterialTheme.typography.titleLarge)
                 placeLocation(place)?.let { Text(it, color = colors.textSecondary, style = MaterialTheme.typography.labelMedium) }
                 place.notes?.takeIf(String::isNotBlank)?.let {
                     Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis, color = colors.textSecondary, style = MaterialTheme.typography.bodyMedium)

@@ -1,5 +1,9 @@
 package com.twohearts.app.ui.screens.timeline
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.foundation.layout.widthIn
+import com.twohearts.app.ui.components.CollectionPrint
+import com.twohearts.app.R
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -70,7 +74,7 @@ fun TimelineHome(events: List<TimelineEvent>, onEventClick: (String) -> Unit, on
             ThEmptyState(
                 title = "Your story is waiting",
                 description = "Start with a moment you want to keep.",
-                visual = { Icon(ThIcons.Timeline, null, Modifier.size(48.dp), tint = colors.roseDeep) },
+                visual = { CollectionPrint(R.drawable.print_timeline) },
                 actionLabel = "Add your first moment", onAction = onAddEvent,
                 modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()),
             )
@@ -109,8 +113,9 @@ private fun TimelineMoment(moment: DatedMoment, formatter: DateTimeFormatter, on
             .clickable(role = Role.Button, onClick = onClick).padding(vertical = spacing.space3),
         horizontalArrangement = Arrangement.spacedBy(spacing.space3), verticalAlignment = Alignment.Top,
     ) {
-        Canvas(Modifier.padding(top = 6.dp).size(12.dp)) {
-            drawCircle(color = colors.roseDeep, radius = 4.dp.toPx(), center = Offset(size.width / 2f, size.height / 2f))
+        if (moment.date != null) {
+            Text(moment.date.dayOfMonth.toString(), Modifier.widthIn(min = 40.dp).clearAndSetSemantics {},
+                style = MaterialTheme.typography.displaySmall, color = colors.roseDeep)
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing.space1)) {
             Text(

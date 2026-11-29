@@ -67,7 +67,7 @@ internal fun MemoryMediaFrame(
 ) {
     val colors = LocalTwoHeartsColors.current
     val resolver = LocalContext.current.contentResolver
-    val corner = if (legacyPresentation) 20.dp else TwoHeartsTokens.Radius.md
+    val corner = 2.dp
     BoxWithConstraints(
         modifier = modifier.clip(RoundedCornerShape(corner)).background(colors.surfaceWarm),
         contentAlignment = Alignment.Center,

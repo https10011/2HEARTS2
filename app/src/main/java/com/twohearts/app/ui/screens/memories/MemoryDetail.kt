@@ -70,13 +70,6 @@ fun MemoryDetail(
                 .padding(horizontal = spacing.screenGutter, vertical = spacing.space5),
             verticalArrangement = Arrangement.spacedBy(spacing.space5),
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
-                Text(
-                    DateTimeHelper.formatDisplay(memory.memoryDate),
-                    style = MaterialTheme.typography.labelLarge, color = colors.roseDeep,
-                )
-                Text(memory.title, style = MaterialTheme.typography.displayMedium, color = MaterialTheme.colorScheme.onBackground)
-            }
             val selected = media.firstOrNull { it.id == selectedId } ?: media.firstOrNull()
             if (selected != null) {
                 Column(verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
@@ -117,6 +110,13 @@ fun MemoryDetail(
                         }
                     }
                 }
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
+                Text(
+                    DateTimeHelper.formatDisplay(memory.memoryDate),
+                    style = MaterialTheme.typography.labelLarge, color = colors.roseDeep,
+                )
+                Text(memory.title, style = MaterialTheme.typography.displayMedium, color = MaterialTheme.colorScheme.onBackground)
             }
             memory.caption?.takeIf(String::isNotBlank)?.let {
                 Text(it, style = ThTextStyles.reading, color = colors.textSecondary)

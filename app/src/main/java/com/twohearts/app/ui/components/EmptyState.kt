@@ -1,5 +1,6 @@
 package com.twohearts.app.ui.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -14,6 +15,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.painterResource
+import androidx.annotation.DrawableRes
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import com.twohearts.app.ui.theme.TwoHeartsTokens
 
 /**
@@ -33,7 +38,7 @@ fun ThEmptyState(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = TwoHeartsTokens.Spacing.space5, vertical = TwoHeartsTokens.Spacing.space8),
-        horizontalAlignment = Alignment.CenterHorizontally,
+        horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.Center,
     ) {
         if (visual != null) {
@@ -43,9 +48,10 @@ fun ThEmptyState(
 
         Text(
             text = title,
-            style = MaterialTheme.typography.headlineSmall,
+            style = MaterialTheme.typography.displayMedium,
+            modifier = Modifier.semantics { heading() },
             color = MaterialTheme.colorScheme.onBackground,
-            textAlign = TextAlign.Center,
+            textAlign = TextAlign.Start,
         )
 
         if (description != null) {
@@ -54,7 +60,7 @@ fun ThEmptyState(
                 text = description,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
+                textAlign = TextAlign.Start,
                 modifier = Modifier.widthIn(max = 320.dp),
             )
         }
@@ -67,4 +73,11 @@ fun ThEmptyState(
             )
         }
     }
+}
+
+
+/** Small editorial still lifes for empty collections, rendered from bundled vector paths. */
+@Composable
+internal fun CollectionPrint(@DrawableRes resource: Int) {
+    Image(painterResource(resource), null, Modifier.widthIn(max = 212.dp).fillMaxWidth().height(108.dp))
 }
