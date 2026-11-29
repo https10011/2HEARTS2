@@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -81,28 +80,26 @@ fun MoodHome(
             verticalArrangement = Arrangement.spacedBy(spacing.space3),
         ) {
             item {
-                Surface(color = colors.surfaceBlush, shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(spacing.space4), verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
-                        ThEyebrow("Today · ${DateTimeHelper.formatShortDisplay(today.toString())}", color = colors.roseDeep)
-                        if (todayMood == null) {
-                            Text("How are you feeling?", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
-                        } else {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing.space3),
-                            ) {
-                                val emoji = todayMood.moodEmoji.ifBlank { MoodMeta.getMood(todayMood.moodValue)?.emoji.orEmpty() }
-                                if (emoji.isNotEmpty()) Text(emoji, Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.headlineMedium)
-                                Text(moodLabel(todayMood), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
-                            }
-                            todayMood.note?.takeIf(String::isNotBlank)?.let {
-                                Text(it, style = ThTextStyles.reading, color = colors.textSecondary, maxLines = 4, overflow = TextOverflow.Ellipsis)
-                            }
+                Column(Modifier.fillMaxWidth().padding(vertical = spacing.space3), verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
+                    ThEyebrow("Today · ${DateTimeHelper.formatShortDisplay(today.toString())}", color = colors.roseDeep)
+                    if (todayMood == null) {
+                        Text("How are you feeling?", style = MaterialTheme.typography.displaySmall, modifier = Modifier.semantics { heading() })
+                    } else {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing.space3),
+                        ) {
+                            val emoji = todayMood.moodEmoji.ifBlank { MoodMeta.getMood(todayMood.moodValue)?.emoji.orEmpty() }
+                            if (emoji.isNotEmpty()) Text(emoji, Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.displaySmall)
+                            Text(moodLabel(todayMood), style = MaterialTheme.typography.displaySmall, modifier = Modifier.semantics { heading() })
                         }
-                        ThButton(
-                            onAddMood, text = if (todayMood == null) "Check in with a note" else "Edit today’s check-in",
-                            variant = ButtonVariant.GHOST, icon = ThIcons.Edit, enabled = !updating,
-                        )
+                        todayMood.note?.takeIf(String::isNotBlank)?.let {
+                            Text(it, style = ThTextStyles.reading, color = colors.textSecondary, maxLines = 4, overflow = TextOverflow.Ellipsis)
+                        }
                     }
+                    ThButton(
+                        onAddMood, text = if (todayMood == null) "Check in with a note" else "Edit today’s check-in",
+                        variant = ButtonVariant.GHOST, icon = ThIcons.Edit, enabled = !updating,
+                    )
                 }
             }
             errorMessage?.let { message -> item { ThStatusBanner(StatusVariant.ERROR, message) } }

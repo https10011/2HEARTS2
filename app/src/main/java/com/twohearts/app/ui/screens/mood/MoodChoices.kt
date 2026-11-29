@@ -1,5 +1,6 @@
 package com.twohearts.app.ui.screens.mood
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -43,7 +44,7 @@ internal fun MoodChoices(
                                 .selectable(chosen, enabled = enabled, role = Role.RadioButton, onClick = { onSelect(mood) }),
                             shape = MaterialTheme.shapes.medium,
                             color = if (chosen) MaterialTheme.colorScheme.primaryContainer
-                                else MaterialTheme.colorScheme.surfaceContainer,
+                                else MaterialTheme.colorScheme.background,
                             contentColor = if (chosen) MaterialTheme.colorScheme.onPrimaryContainer
                                 else MaterialTheme.colorScheme.onSurface,
                         ) {
@@ -54,6 +55,7 @@ internal fun MoodChoices(
                             ) {
                                 Text(mood.emoji, Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.titleLarge)
                                 Text(mood.label, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+                                Spacer(Modifier.size(20.dp, 2.dp).background(if (chosen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.background))
                             }
                         }
                     }

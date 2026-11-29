@@ -1,9 +1,12 @@
 package com.twohearts.app.ui.screens.period
 
+import androidx.compose.foundation.layout.Row
+import com.twohearts.app.ui.components.DateLeaf
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -80,23 +83,29 @@ private fun PeriodHistoryRow(entry: PeriodEntry, edit: (() -> Unit)?) {
     val start = periodDate(entry.startDate)
     val end = periodDate(entry.endDate)?.takeIf { start != null && !it.isBefore(start) }
 
-    Column(Modifier.padding(vertical = spacing.space2), verticalArrangement = Arrangement.spacedBy(spacing.space1)) {
-        ThEyebrow(periodFlowLabel(entry.flowLevel), color = colors.roseDeep)
-        Text(
-            start?.let { "Started ${DateTimeHelper.formatDisplay(it.toString())}" } ?: "Start date needs editing",
-            style = MaterialTheme.typography.titleMedium,
-        )
-        val details = when {
-            start != null && end != null -> {
-                val days = ChronoUnit.DAYS.between(start, end) + 1
-                "Ended ${DateTimeHelper.formatDisplay(end.toString())} · ${if (days == 1L) "1 day" else "$days days"}"
+    Row(
+        Modifier.fillMaxWidth().padding(vertical = spacing.space2),
+        horizontalArrangement = Arrangement.spacedBy(spacing.space3),
+    ) {
+        start?.let { DateLeaf(it) }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing.space1)) {
+            ThEyebrow(periodFlowLabel(entry.flowLevel), color = colors.roseDeep)
+            Text(
+                start?.let { "Started ${DateTimeHelper.formatDisplay(it.toString())}" } ?: "Start date needs editing",
+                style = MaterialTheme.typography.titleMedium,
+            )
+            val details = when {
+                start != null && end != null -> {
+                    val days = ChronoUnit.DAYS.between(start, end) + 1
+                    "Ended ${DateTimeHelper.formatDisplay(end.toString())} · ${if (days == 1L) "1 day" else "$days days"}"
+                }
+                entry.endDate.isNullOrBlank() -> "End date missing"
+                else -> "End date needs editing"
             }
-            entry.endDate.isNullOrBlank() -> "End date missing"
-            else -> "End date needs editing"
+            Text(details, style = MaterialTheme.typography.bodyMedium, color = colors.textSecondary)
+            entry.note?.takeIf(String::isNotBlank)?.let { Text(it, style = ThTextStyles.reading, color = colors.textSecondary) }
+            if (edit != null) ThButton(edit, text = "Edit entry", variant = ButtonVariant.GHOST, icon = ThIcons.Edit)
         }
-        Text(details, style = MaterialTheme.typography.bodyMedium, color = colors.textSecondary)
-        entry.note?.takeIf(String::isNotBlank)?.let { Text(it, style = ThTextStyles.reading, color = colors.textSecondary) }
-        if (edit != null) ThButton(edit, text = "Edit entry", variant = ButtonVariant.GHOST, icon = ThIcons.Edit)
     }
 }
 

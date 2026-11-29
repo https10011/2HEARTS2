@@ -121,28 +121,28 @@ private fun ReminderRow(
     val spacing = TwoHeartsTokens.Spacing
     val completed = reminder.status == "completed"
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Checkbox(
-            checked = completed, onCheckedChange = { toggle() }, enabled = !updating,
-            modifier = Modifier.semantics { contentDescription = if (completed) "Reopen ${reminder.title}" else "Complete ${reminder.title}" },
-        )
         Column(
             Modifier.weight(1f).clickable(onClickLabel = "Open reminder", onClick = open).padding(vertical = spacing.space3),
             verticalArrangement = Arrangement.spacedBy(spacing.space1),
         ) {
-            Text(reminder.title, style = MaterialTheme.typography.titleMedium)
-            reminder.description?.takeIf(String::isNotBlank)?.let {
-                Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium, color = colors.textSecondary)
-            }
             val date = DateTimeHelper.formatShortDisplay(scheduledReminderDate(reminder, today))
             val time = reminder.scheduledTime?.takeIf(String::isNotBlank)?.let { " at $it" }.orEmpty()
             Text(
                 date + time, style = MaterialTheme.typography.labelMedium,
                 color = if (reminder.needsAttention(today)) colors.error else colors.textSecondary,
             )
+            Text(reminder.title, style = MaterialTheme.typography.titleMedium)
+            reminder.description?.takeIf(String::isNotBlank)?.let {
+                Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium, color = colors.textSecondary)
+            }
             if (reminder.recurrence != "none") {
                 Text(recurrenceLabel(reminder.recurrence), style = MaterialTheme.typography.bodySmall, color = colors.textSecondary)
             }
         }
+        Checkbox(
+            checked = completed, onCheckedChange = { toggle() }, enabled = !updating,
+            modifier = Modifier.semantics { contentDescription = if (completed) "Reopen ${reminder.title}" else "Complete ${reminder.title}" },
+        )
     }
     ThDivider()
 }

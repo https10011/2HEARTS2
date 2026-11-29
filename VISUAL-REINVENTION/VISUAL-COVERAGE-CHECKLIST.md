@@ -15,11 +15,11 @@ Source root is app/src/main/java/com/twohearts/app/ui. Status **A** means invent
 | 04 | Notes | screens/notes | List, favorite/shared/category, search, add/edit, reader, delete, missing | Letter index, writing surface and quiet reader | I/T · inspected samples in Phase-04/evidence |
 | 04 | Timeline | screens/timeline | Month groups, empty, add/edit/detail, unknown date, deletion | Date gutter with a continuous chronology | I/T · inspected samples in Phase-04/evidence |
 | 04 | Places | screens/places | Category selector, new/edit/detail, missing photo, delete | Travel folio, local photo and location caption | I/T · inspected samples in Phase-04/evidence |
-| 05 | Important dates | screens/importantdates | Upcoming, repeat, add/edit, date picker, deletion, empty | Calendar leaf and subsequent entries | A · open |
-| 05 | Reminders | screens/reminders | Pending/completed, overdue, detail, editor, repeat, opt out, delete | Agenda with due column, explicit completion action | A · open |
-| 05 | Notifications | screens/notifications | Read/unread, empty, clear, open target, settings | Grouped delivery log with accessible status | A · open |
-| 05 | Mood | screens/mood | Quick check-in, choices, edit, private note, history, remove | Emotion chooser and dated journal | A · open |
-| 05 | Period | screens/period | Home, calendar estimated/logged, history, new/edit, settings, invalid range | Calendar first with native accessible day cells | A · open |
+| 05 | Important dates | screens/importantdates | Upcoming, repeat, add/edit, date picker, deletion, empty | Calendar leaf and subsequent entries | I/T · inspected samples in Phase-05/evidence |
+| 05 | Reminders | screens/reminders | Pending/completed, overdue, detail, editor, repeat, opt out, delete | Agenda with due column, explicit completion action | I/T · inspected samples in Phase-05/evidence |
+| 05 | Notifications | screens/notifications | Read/unread, empty, clear, open target, settings | Grouped delivery log with accessible status | I/T · inspected samples in Phase-05/evidence |
+| 05 | Mood | screens/mood | Quick check-in, choices, edit, private note, history, remove | Emotion chooser and dated journal | I/T · inspected samples in Phase-05/evidence |
+| 05 | Period | screens/period | Home, calendar estimated/logged, history, new/edit, settings, invalid range | Calendar first with native accessible day cells | I/T · inspected samples in Phase-05/evidence |
 | 06 | Search | screens/search | Idle, loading, empty query, no hit, results, failure, clear | Search field plus grouped results | A · open |
 | 06 | Preferences | screens/settings | Index, profile/partner photo, birthday, relationship date, appearance, permissions, busy/error | Personal details and live appearance specimen | A · open |
 | 06 | Data transfer | screens/settings | Storage, counts, remove temp, erase, import preview, invalid/partial file, export cancelled/saved | Explicit file summary and distinct danger region | A · open |
@@ -36,46 +36,46 @@ AppRouter and PeriodRoutes bind these destinations. The onboarding paths name fl
 | Destination | Implementation | Status and evidence |
 |---|---|---|
 | `/onboarding/welcome` | OnboardingFlow / WelcomeScreen | T/V · Phase-01/evidence |
-| `/onboarding/profile` | OnboardingFlow / ProfileSetupScreen | A |
-| `/onboarding/relationship` | OnboardingFlow / RelationshipSetupScreen | A |
-| `/onboarding/personalization` | OnboardingFlow / PersonalizationSetupScreen | A |
-| `/onboarding/app-lock` | OnboardingFlow / AppLockSetupScreen | A |
-| `/onboarding/complete` | OnboardingFlow / SetupCompleteScreen | A |
-| `/app/home` | HomeScreen | A |
-| `/app/us` | UsScreen | A |
-| `/app/more` | MoreScreen | A |
-| `/app/notifications` | NotificationCenterScreen | A |
+| `/onboarding/profile` | OnboardingFlow / ProfileSetupScreen | I/T · Phase-03/REPORT.md |
+| `/onboarding/relationship` | OnboardingFlow / RelationshipSetupScreen | I/T · Phase-03/REPORT.md |
+| `/onboarding/personalization` | OnboardingFlow / PersonalizationSetupScreen | I/T · Phase-03/REPORT.md |
+| `/onboarding/app-lock` | OnboardingFlow / AppLockSetupScreen | I/T · Phase-03/REPORT.md |
+| `/onboarding/complete` | OnboardingFlow / SetupCompleteScreen | I/T · Phase-03/REPORT.md |
+| `/app/home` | HomeScreen | I/T · Phase-02/REPORT.md |
+| `/app/us` | UsScreen | I/T · Phase-03/REPORT.md |
+| `/app/more` | MoreScreen | I/T · Phase-03/REPORT.md |
+| `/app/notifications` | NotificationCenterScreen | I/T · Phase-05/REPORT.md |
 | `/app/search` | SearchScreen | A |
-| `/app/notes` | NotesHome NoteEditor NoteDetail | A |
-| `/app/notes/add` | NotesHome NoteEditor NoteDetail | A |
-| `/app/notes/:noteId/edit` | NotesHome NoteEditor NoteDetail | A |
-| `/app/notes/:noteId` | NotesHome NoteEditor NoteDetail | A |
-| `/app/memories` | MemoriesHome AddMemory MemoryDetail | A |
-| `/app/memories/add` | MemoriesHome AddMemory MemoryDetail | A |
-| `/app/memories/:memoryId/edit` | MemoriesHome AddMemory MemoryDetail | A |
-| `/app/memories/:memoryId` | MemoriesHome AddMemory MemoryDetail | A |
-| `/app/timeline` | TimelineHome AddEvent EventDetail | A |
-| `/app/timeline/add` | TimelineHome AddEvent EventDetail | A |
-| `/app/timeline/:eventId/edit` | TimelineHome AddEvent EventDetail | A |
-| `/app/timeline/:eventId` | TimelineHome AddEvent EventDetail | A |
-| `/app/reminders` | RemindersHome CreateReminder ReminderDetail | A |
-| `/app/reminders/add` | RemindersHome CreateReminder ReminderDetail | A |
-| `/app/reminders/:reminderId/edit` | RemindersHome CreateReminder ReminderDetail | A |
-| `/app/reminders/:reminderId` | RemindersHome CreateReminder ReminderDetail | A |
-| `/app/places` | PlacesHome CreatePlace PlaceDetail | A |
-| `/app/places/add` | PlacesHome CreatePlace PlaceDetail | A |
-| `/app/places/:placeId/edit` | PlacesHome CreatePlace PlaceDetail | A |
-| `/app/places/:placeId` | PlacesHome CreatePlace PlaceDetail | A |
-| `/app/mood` | MoodHome MoodEntry MoodHistory | A |
-| `/app/mood/add` | MoodHome MoodEntry MoodHistory | A |
-| `/app/mood/:entryId/edit` | MoodHome MoodEntry MoodHistory | A |
-| `/app/mood/history` | MoodHome MoodEntry MoodHistory | A |
-| `/app/period` | PeriodHome LogPeriod PeriodCalendarScreen PeriodHistoryScreen PeriodSettingsScreen | A |
-| `/app/period/log` | PeriodHome LogPeriod PeriodCalendarScreen PeriodHistoryScreen PeriodSettingsScreen | A |
-| `/app/period/:entryId/edit` | PeriodHome LogPeriod PeriodCalendarScreen PeriodHistoryScreen PeriodSettingsScreen | A |
-| `/app/period/calendar` | PeriodHome LogPeriod PeriodCalendarScreen PeriodHistoryScreen PeriodSettingsScreen | A |
-| `/app/period/history` | PeriodHome LogPeriod PeriodCalendarScreen PeriodHistoryScreen PeriodSettingsScreen | A |
-| `/app/period/settings` | PeriodHome LogPeriod PeriodCalendarScreen PeriodHistoryScreen PeriodSettingsScreen | A |
+| `/app/notes` | NotesHome NoteEditor NoteDetail | I/T · Phase-04/REPORT.md |
+| `/app/notes/add` | NotesHome NoteEditor NoteDetail | I/T · Phase-04/REPORT.md |
+| `/app/notes/:noteId/edit` | NotesHome NoteEditor NoteDetail | I/T · Phase-04/REPORT.md |
+| `/app/notes/:noteId` | NotesHome NoteEditor NoteDetail | I/T · Phase-04/REPORT.md |
+| `/app/memories` | MemoriesHome AddMemory MemoryDetail | I/T · Phase-04/REPORT.md |
+| `/app/memories/add` | MemoriesHome AddMemory MemoryDetail | I/T · Phase-04/REPORT.md |
+| `/app/memories/:memoryId/edit` | MemoriesHome AddMemory MemoryDetail | I/T · Phase-04/REPORT.md |
+| `/app/memories/:memoryId` | MemoriesHome AddMemory MemoryDetail | I/T · Phase-04/REPORT.md |
+| `/app/timeline` | TimelineHome AddEvent EventDetail | I/T · Phase-04/REPORT.md |
+| `/app/timeline/add` | TimelineHome AddEvent EventDetail | I/T · Phase-04/REPORT.md |
+| `/app/timeline/:eventId/edit` | TimelineHome AddEvent EventDetail | I/T · Phase-04/REPORT.md |
+| `/app/timeline/:eventId` | TimelineHome AddEvent EventDetail | I/T · Phase-04/REPORT.md |
+| `/app/reminders` | RemindersHome CreateReminder ReminderDetail | I/T · Phase-05/REPORT.md |
+| `/app/reminders/add` | RemindersHome CreateReminder ReminderDetail | I/T · Phase-05/REPORT.md |
+| `/app/reminders/:reminderId/edit` | RemindersHome CreateReminder ReminderDetail | I/T · Phase-05/REPORT.md |
+| `/app/reminders/:reminderId` | RemindersHome CreateReminder ReminderDetail | I/T · Phase-05/REPORT.md |
+| `/app/places` | PlacesHome CreatePlace PlaceDetail | I/T · Phase-04/REPORT.md |
+| `/app/places/add` | PlacesHome CreatePlace PlaceDetail | I/T · Phase-04/REPORT.md |
+| `/app/places/:placeId/edit` | PlacesHome CreatePlace PlaceDetail | I/T · Phase-04/REPORT.md |
+| `/app/places/:placeId` | PlacesHome CreatePlace PlaceDetail | I/T · Phase-04/REPORT.md |
+| `/app/mood` | MoodHome MoodEntry MoodHistory | I/T · Phase-05/REPORT.md |
+| `/app/mood/add` | MoodHome MoodEntry MoodHistory | I/T · Phase-05/REPORT.md |
+| `/app/mood/:entryId/edit` | MoodHome MoodEntry MoodHistory | I/T · Phase-05/REPORT.md |
+| `/app/mood/history` | MoodHome MoodEntry MoodHistory | I/T · Phase-05/REPORT.md |
+| `/app/period` | PeriodHome LogPeriod PeriodCalendarScreen PeriodHistoryScreen PeriodSettingsScreen | I/T · Phase-05/REPORT.md |
+| `/app/period/log` | PeriodHome LogPeriod PeriodCalendarScreen PeriodHistoryScreen PeriodSettingsScreen | I/T · Phase-05/REPORT.md |
+| `/app/period/:entryId/edit` | PeriodHome LogPeriod PeriodCalendarScreen PeriodHistoryScreen PeriodSettingsScreen | I/T · Phase-05/REPORT.md |
+| `/app/period/calendar` | PeriodHome LogPeriod PeriodCalendarScreen PeriodHistoryScreen PeriodSettingsScreen | I/T · Phase-05/REPORT.md |
+| `/app/period/history` | PeriodHome LogPeriod PeriodCalendarScreen PeriodHistoryScreen PeriodSettingsScreen | I/T · Phase-05/REPORT.md |
+| `/app/period/settings` | PeriodHome LogPeriod PeriodCalendarScreen PeriodHistoryScreen PeriodSettingsScreen | I/T · Phase-05/REPORT.md |
 | `/app/vault` | VaultHome AddVaultContent VaultContentViewer | A |
 | `/app/vault/add` | VaultHome AddVaultContent VaultContentViewer | A |
 | `/app/vault/content/:contentId` | VaultHome AddVaultContent VaultContentViewer | A |
@@ -100,8 +100,8 @@ AppRouter and PeriodRoutes bind these destinations. The onboarding paths name fl
 | `/app/settings/storage` | StorageSettingsScreen | A |
 | `/app/settings/import` | ImportScreen | A |
 | `/app/about` | AboutScreen | A |
-| `/app/us/important-dates` | ImportantDatesScreen | A |
-| Onboarding capabilities step | CapabilitiesSetupScreen | A |
+| `/app/us/important-dates` | ImportantDatesScreen | I/T · Phase-05/REPORT.md |
+| Onboarding capabilities step | CapabilitiesSetupScreen | Shared layout and functional tests · Phase-03/REPORT.md |
 | Returning-user PIN gate | AppLockGate | A |
 
 ## Shared components and overlay owners
@@ -111,28 +111,28 @@ Each entry lists the actual component functions to check in their callers. Inter
 | Source file | UI functions | Status |
 |---|---|---|
 | Aliases.kt | Header, EmptyState, Input, Card, ConfirmDialog, TextThButton | A |
-| BrandLogo.kt | BrandLogo | A |
-| Button.kt | ThButton, ThQuietButton | A |
+| BrandLogo.kt | BrandLogo | I/T · Phase-02/REPORT.md |
+| Button.kt | ThButton, ThQuietButton | I/T · Phase-03/REPORT.md |
 | ChoiceChip.kt | ThChoiceChip | A |
 | ConfirmDialog.kt | ThConfirmDialog | A |
-| CouplePortrait.kt | CouplePortrait, PortraitColumn, PortraitRow, PortraitAvatar, PortraitName | A |
+| CouplePortrait.kt | CouplePortrait, PortraitColumn, PortraitRow, PortraitAvatar, PortraitName | I/T · Phase-02/REPORT.md |
 | DatePicker.kt | ThDatePicker, DatePickerSheet, PickerColumn, ThDateValue | A |
 | Divider.kt | ThDivider | A |
-| EmptyState.kt | ThEmptyState | A |
-| Header.kt | ThHeader, HeaderSlot | A |
+| EmptyState.kt | ThEmptyState | I/T · Phase-04/REPORT.md |
+| Header.kt | ThHeader, HeaderSlot | I/T · Phase-03/REPORT.md |
 | IconButton.kt | ThIconButton | A |
-| Input.kt | ThInput | A |
+| Input.kt | ThInput | I/T · Phase-04/REPORT.md |
 | LoadingState.kt | ThLoadingState | A |
 | Modal.kt | ThModal | A |
 | NotificationPermissionControl.kt | rememberNotificationPermissionControl | A |
-| ProfileAvatar.kt | ProfileAvatar | A |
+| ProfileAvatar.kt | ProfileAvatar | I/T · Phase-02/REPORT.md |
 | ProfilePhotoEditor.kt | profilePhotoBackAction, ProfilePhotoEditor, ProfilePhotoCropSheet, ProfilePhotoCropContent, CropSlider | A |
 | RecordEditorLayout.kt | RecordEditorLayout | A |
-| RecordReadingLayout.kt | RecordReadingLayout | A |
+| RecordReadingLayout.kt | RecordReadingLayout | I/T · Phase-04/REPORT.md |
 | RecurrencePicker.kt | RecurrencePicker | A |
 | Screen.kt | ThScreen | A |
 | ScreenTopBar.kt | ThTopBarBackAction, ThTopBar | A |
-| SectionTabs.kt | ThSectionTabs | A |
+| SectionTabs.kt | ThSectionTabs | I/T · Phase-05/REPORT.md |
 | StatusBanner.kt | ThStatusBanner | A |
 | SurfaceCard.kt | ThSurfaceCard, ThSectionHeader, ThEyebrow, ThCard, ThTintedBand | A |
 | Switch.kt | ThSwitch | A |

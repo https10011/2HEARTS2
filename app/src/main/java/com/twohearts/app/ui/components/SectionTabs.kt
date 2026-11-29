@@ -1,5 +1,7 @@
 package com.twohearts.app.ui.components
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -26,7 +28,7 @@ fun ThSectionTabs(
     scrollable: Boolean = false,
 ) {
     val scheme = MaterialTheme.colorScheme
-    val surface = LocalTwoHeartsColors.current.surfaceWarm
+    val surface = scheme.background
     val tabs = @Composable {
         labels.forEachIndexed { index, label ->
             val selected = index == selectedIndex
@@ -35,15 +37,14 @@ fun ThSectionTabs(
                 onClick = { onSelect(index) },
                 modifier = Modifier.heightIn(min = TwoHeartsTokens.Dimensions.touchTargetMin),
             ) {
-                val shape = RoundedCornerShape(TwoHeartsTokens.Radius.lg)
-                val selection = if (selected) Modifier.background(scheme.primaryContainer, shape) else Modifier
                 Text(
                     label,
-                    modifier = selection.padding(horizontal = 8.dp, vertical = 6.dp),
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
                     style = MaterialTheme.typography.labelLarge,
-                    color = if (selected) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
+                    color = if (selected) scheme.primary else scheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                 )
+                Spacer(Modifier.size(28.dp, 2.dp).background(if (selected) scheme.primary else surface))
             }
         }
     }

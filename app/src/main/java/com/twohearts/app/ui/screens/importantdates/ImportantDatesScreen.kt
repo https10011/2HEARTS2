@@ -3,6 +3,8 @@ package com.twohearts.app.ui.screens.importantdates
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import com.twohearts.app.ui.components.DateLeaf
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -107,12 +109,13 @@ fun ImportantDatesScreen(
             }
             orderedUpcoming.firstOrNull()?.let { (date, occurrence) ->
                 item(key = date.id) {
-                    Surface(
-                        onClick = { editingId = date.id; showEditor = true },
-                        modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = colors.goldBg,
+                    Row(
+                        Modifier.fillMaxWidth().clickable(onClickLabel = "Edit date") { editingId = date.id; showEditor = true }
+                            .padding(vertical = spacing.space3),
+                        horizontalArrangement = Arrangement.spacedBy(spacing.space3),
                     ) {
-                        Column(Modifier.padding(spacing.space4), verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
-                            Icon(ThIcons.CalendarMonth, null, tint = colors.goldInk)
+                        occurrence?.let { DateLeaf(it) }
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
                             ThEyebrow("Next important date", color = colors.goldInk)
                             Text(date.title, style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onSurface)
                             if (occurrence != null) {

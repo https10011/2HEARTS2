@@ -154,7 +154,12 @@ private fun AlertRow(item: NotificationCenterEntry, destination: String?, zone: 
         Modifier.fillMaxWidth().padding(vertical = spacing.space2),
         horizontalArrangement = Arrangement.spacedBy(spacing.space3),
     ) {
-        Box(Modifier.padding(top = spacing.space2).size(8.dp).background(accent, CircleShape))
+        Column(verticalArrangement = Arrangement.spacedBy(spacing.space1)) {
+            Box(Modifier.size(18.dp, 3.dp).background(accent))
+            localDeliveryTime(item.createdAt, zone)?.let {
+                Text(it.format(alertTimeFormatter), color = colors.textSecondary, style = MaterialTheme.typography.bodySmall)
+            }
+        }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing.space1)) {
             val kind = when (item.kind) {
                 "reminder" -> "Reminder"
@@ -165,9 +170,6 @@ private fun AlertRow(item: NotificationCenterEntry, destination: String?, zone: 
             ThEyebrow(if (item.read) kind else "$kind · Unread", color = colors.roseDeep)
             Text(item.title, style = MaterialTheme.typography.titleMedium)
             if (item.body.isNotBlank()) Text(item.body, color = colors.textSecondary)
-            localDeliveryTime(item.createdAt, zone)?.let {
-                Text(it.format(alertTimeFormatter), color = colors.textSecondary, style = MaterialTheme.typography.bodySmall)
-            }
             if (destination != null || !item.read) {
                 ThButton(
                     onOpen, text = if (destination == null) "Mark as read" else "Open",

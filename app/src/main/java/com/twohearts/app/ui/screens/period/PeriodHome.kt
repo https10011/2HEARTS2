@@ -1,5 +1,6 @@
 package com.twohearts.app.ui.screens.period
 
+import com.twohearts.app.ui.components.DateLeaf
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -80,8 +81,9 @@ fun PeriodHome(
                 }
                 ThButton(onLogPeriod, full = true, text = "Log a period", icon = ThIcons.Add)
                 if (estimate != null) {
-                    Surface(color = palette.goldBg, shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(spacing.space4), verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing.space3)) {
+                        DateLeaf(estimate)
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing.space2)) {
                             ThEyebrow("Estimated next start", color = palette.goldInk)
                             Text(DateTimeHelper.formatDisplay(estimate.toString()), style = MaterialTheme.typography.headlineSmall)
                             Text(
